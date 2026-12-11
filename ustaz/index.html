@@ -33,6 +33,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .state b{display:block;font-size:22px}
 .state span{color:#bfd9df;font-size:15px}
 .timer{margin-top:6px;font-size:14px;color:#bfd9df}
+.diag{margin-top:8px;font-size:12px;color:#9fc3cb;text-align:center;direction:ltr;unicode-bidi:plaintext;max-width:100%;word-break:break-word}
 .pick{width:100%}
 .pick h2{font-size:17px;margin:0 0 10px;text-align:center;font-weight:600}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
@@ -80,6 +81,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="orb" id="orb"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#e3f1f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div>
   <div class="state" id="state"><b>أستاذ المساق</b><span>يناقشك بصوته كأنه أمامك، ولا يتكلم إلا من مادة المساق</span></div>
   <div class="timer" id="timer" hidden></div>
+  <div class="diag" id="diag" hidden></div>
  </div>
 
  <div class="pick" id="pick">
@@ -111,6 +113,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  <select id="voice"><option value="Charon">رجالي هادئ</option><option value="Orus">رجالي حازم</option><option value="Kore">نسائي واضح</option><option value="Aoede">نسائي دافئ</option></select>
  <label for="pace">طول ردود الأستاذ</label>
  <select id="pace"><option value="short">قصيرة كالحوار الطبيعي</option><option value="mid">متوسطة مع شرح أكثر</option></select>
+ <button class="sec" id="tone" style="width:100%;margin-top:14px">اختبار السماعة</button>
  <div class="row2"><button class="pri" id="save">حفظ</button><button class="sec" id="close">إغلاق</button></div>
 </div></div>
 
@@ -168,40 +171,42 @@ const bubble=(who)=>{const d=document.createElement('div');d.className='m '+(who
 const addText=(which,txt)=>{if(!txt)return;if(which==='s'){if(!curS)curS=bubble('s');curS.rec.text+=txt;curS.t.textContent=curS.rec.text}else{if(curS)curS=null;if(!curP)curP=bubble('p');curP.rec.text+=txt;curP.t.textContent=curP.rec.text}$('log').scrollTop=$('log').scrollHeight};
 
 /* ---------- Audio ---------- */
+const D={phase:'—',model:'',v:0,sent:0,msgs:0,aud:0,closes:[]};
+const diag=()=>{const e=$('diag');e.hidden=false;e.textContent=`${D.model||'-'} v${D.v} • ${D.phase} • sent ${D.sent} • msgs ${D.msgs} • audio ${D.aud}`+(D.closes.length?` • ${D.closes.slice(-2).join(' | ')}`:'')};
 let actx=null,octx=null,stream=null,node=null,src=null,ws=null,live=false,playT=0,sources=[],level=0,tick=null,t0=0,modelIx=0,ready=false,closing=false;
 const WORKLET=`class C extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.acc=0;this.buf=new Int16Array(1600);this.n=0;this.sum=0;this.k=0}
 process(i){const ch=i[0]&&i[0][0];if(!ch)return true;for(let j=0;j<ch.length;j++){const v=ch[j];this.sum+=v*v;this.k++;this.acc+=1;if(this.acc>=this.r){this.acc-=this.r;const s=Math.max(-1,Math.min(1,v));this.buf[this.n++]=s<0?s*32768:s*32767;if(this.n===this.buf.length){this.port.postMessage({pcm:this.buf.slice(0),rms:Math.sqrt(this.sum/this.k)});this.n=0;this.sum=0;this.k=0}}}return true}}
 registerProcessor('c',C)`;
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
-const play=data=>{const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
+const play=data=>{if(octx.state!=='running')octx.resume();D.aud++;const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
 const hush=()=>{sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[];playT=0};
 const speaking=()=>octx&&playT>octx.currentTime+.05;
 
 /* ---------- Session ---------- */
-const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
-const connect=()=>{const key=store.get('key');ready=false;
+const send=o=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));if(o.realtimeInput&&o.realtimeInput.audio)D.sent++}};
+let variant=0,kick=null;const VARIANTS=2;
+const setupMsg=()=>{const voice={voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice')||'Charon'}}};const base={model:'models/'+LIVE_MODELS[modelIx],systemInstruction:{parts:[{text:sys(topic,store.get('pace')||'short')}]},inputAudioTranscription:{},outputAudioTranscription:{}};
+ if(variant===0)return {setup:Object.assign(base,{generationConfig:{responseModalities:['AUDIO'],speechConfig:voice},realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:700}}})};
+ return {setup:Object.assign(base,{responseModalities:['AUDIO'],speechConfig:voice})}};
+const connect=()=>{const key=store.get('key');ready=false;D.model=LIVE_MODELS[modelIx];D.v=variant;D.phase='connect';diag();
  const u=WS_URL+(WS_URL.includes('?')?'&':'?')+'key='+encodeURIComponent(key);
  try{ws=new WebSocket(u)}catch(e){fail('تعذّر الاتصال بالخدمة.');return}
  ws.binaryType='arraybuffer';
- ws.onopen=()=>send({setup:{model:'models/'+LIVE_MODELS[modelIx],
-   generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice')||'Charon'}}}},
-   systemInstruction:{parts:[{text:sys(topic,store.get('pace')||'short')}]},
-   inputAudioTranscription:{},outputAudioTranscription:{},
-   realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:700}},
-   contextWindowCompression:{slidingWindow:{}}}});
- ws.onmessage=async ev=>{let txt=ev.data;if(typeof txt!=='string'){if(txt instanceof Blob)txt=await txt.text();else txt=new TextDecoder().decode(txt)}let m;try{m=JSON.parse(txt)}catch(e){return}handle(m)};
- ws.onclose=ev=>{if(closing)return;
+ ws.onopen=()=>{D.phase='setup';diag();send(setupMsg())};
+ ws.onmessage=async ev=>{D.msgs++;let txt=ev.data;if(typeof txt!=='string'){if(txt instanceof Blob)txt=await txt.text();else txt=new TextDecoder().decode(txt)}let m;try{m=JSON.parse(txt)}catch(e){return}handle(m)};
+ ws.onclose=ev=>{D.closes.push(ev.code+(ev.reason?':'+ev.reason.slice(0,80):''));D.phase='closed';diag();if(closing)return;
   if(!ready){const r=(ev.reason||'').toLowerCase();
    if(/api key|api_key|permission|unauth|invalid.*key/.test(r)){fail('مفتاح الخدمة غير صحيح أو غير مفعّل. افتح الإعدادات وأدخل المفتاح الصحيح.',true);return}
-   if(modelIx<LIVE_MODELS.length-1){modelIx++;connect();return}
+   if(variant<VARIANTS-1){variant++;connect();return}
+   if(modelIx<LIVE_MODELS.length-1){modelIx++;variant=0;connect();return}
    fail('لم تقبل الخدمة الاتصال'+(ev.reason?': '+ev.reason:'.'));return}
   fail('انقطع الاتصال بالأستاذ'+(ev.reason?' ('+ev.reason+')':'')+'. يمكنك البدء من جديد.')};
  ws.onerror=()=>{}};
 const handle=m=>{
- if(m.setupComplete){ready=true;t0=Date.now();setState('wait','الأستاذ يبدأ','لحظة...');send({realtimeInput:{text:'ابدأ النقاش الآن: رحّب بالطالب الضابط في جملة واحدة، ثم اطرح سؤالك الأول عن موضوع النقاش.'}});return}
+ if(m.setupComplete){ready=true;t0=Date.now();D.phase='live';diag();kick=setTimeout(()=>{if(live&&!log.length)setState('','الأستاذ جاهز','ابدأ أنت: قل السلام عليكم يا دكتور')},9000);setState('wait','الأستاذ يبدأ','لحظة...');send({realtimeInput:{text:'ابدأ النقاش الآن: رحّب بالطالب الضابط في جملة واحدة، ثم اطرح سؤالك الأول عن موضوع النقاش.'}});return}
  if(m.goAway){showErr('ستنتهي الجلسة قريباً بحسب حد الخدمة.');return}
- const c=m.serverContent;if(!c)return;
+ const c=m.serverContent;if(!c){if(m.error||m.status)D.closes.push(JSON.stringify(m).slice(0,90));return}if(D.msgs%5===0)diag();
  if(c.interrupted){hush();if(curP){curP.rec.text+=' …';curP.t.textContent=curP.rec.text}curP=null}
  if(c.inputTranscription&&c.inputTranscription.text)addText('s',c.inputTranscription.text);
  if(c.outputTranscription&&c.outputTranscription.text)addText('p',c.outputTranscription.text);
@@ -211,12 +216,13 @@ const handle=m=>{
 const loop=()=>{if(!live)return;
  const sec=Math.floor((Date.now()-(t0||Date.now()))/1000);if(t0){$('timer').hidden=false;$('timer').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')} من 15:00`}
  if(t0&&sec>=LIMIT){finish();return}
+ if(ready&&(Date.now()%1000)<20)diag();
  if(!ready){}else if(speaking())setState('speak','الأستاذ يتحدث','قاطعه متى شئت بالكلام');else if(level>0.03)setState('hear','أستمع إليك','تكلّم بطبيعتك');else setState('','دورك','تكلّم، والأستاذ يسمعك');
  $('orb').style.transform=`scale(${1+Math.min(.18,level*2.2)})`;
  tick=requestAnimationFrame(loop)};
 const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخدمة أولاً مرة واحدة فقط، ثم اضغط «ابدأ النقاش».');return}
  $('err').hidden=true;
- try{actx=new AudioContext();octx=new AudioContext({sampleRate:24000});actx.resume();octx.resume()}catch(e){showErr('المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
+ try{actx=new AudioContext();octx=new AudioContext();actx.resume();octx.resume()}catch(e){showErr('المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
  setState('wait','جارٍ التحضير','اسمح باستخدام الميكروفون إذا طُلب منك');
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})}
  catch(e){fail('لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم أعد المحاولة.');return}
@@ -225,13 +231,14 @@ const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخ�
   node.port.onmessage=e=>{level=level*.6+e.data.rms*.4;if(ready)send({realtimeInput:{audio:{data:b64(e.data.pcm.buffer),mimeType:'audio/pcm;rate=16000'}}})};
   src.connect(node);const z=actx.createGain();z.gain.value=0;node.connect(z);z.connect(actx.destination)}
  catch(e){fail('تعذّر تشغيل الميكروفون في هذا المتصفح.');return}
- live=true;closing=false;modelIx=0;log.length=0;$('log').innerHTML='';curS=curP=null;
+ live=true;closing=false;modelIx=0;variant=0;D.sent=0;D.msgs=0;D.aud=0;D.closes=[];log.length=0;$('log').innerHTML='';curS=curP=null;
  $('pick').hidden=true;$('bar').hidden=false;$('log').hidden=!capOn;$('note').textContent='تكلّم متى شئت، وقاطع الأستاذ إن أردت. لا تحتاج إلى أي زر.';
  setState('wait','جارٍ الاتصال بالأستاذ','');connect();tick=requestAnimationFrame(loop)};
-const stopAll=()=>{live=false;closing=true;cancelAnimationFrame(tick);try{ws&&ws.close()}catch(e){}ws=null;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;$('orb').style.transform='';$('timer').hidden=true};
+const stopAll=()=>{live=false;closing=true;clearTimeout(kick);cancelAnimationFrame(tick);try{ws&&ws.close()}catch(e){}ws=null;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;$('orb').style.transform='';$('timer').hidden=true};
 const fail=(t,key)=>{stopAll();showErr(t);reset();if(key)openSet()};
 const reset=()=>{$('pick').hidden=false;$('bar').hidden=true;setState('','أستاذ المساق','يناقشك بصوته كأنه أمامك، ولا يتكلم إلا من مادة المساق');$('note').textContent='بعد البدء لا تحتاج إلى أي زر: تكلّم متى شئت، وقاطع الأستاذ إن أردت.'};
 const finish=()=>{const hadTalk=log.some(r=>r.who==='s'&&r.text.trim().length>8);stopAll();reset();if(hadTalk)evaluate();else showErr('انتهى النقاش. تحدّث مع الأستاذ قليلاً لتحصل على تقييم.')};
+$('tone').onclick=()=>{try{const c=new AudioContext();c.resume();const o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.6);setTimeout(()=>c.close(),900);$('setMsg').textContent='إذا سمعت نغمة قصيرة فالسماعة تعمل. إن لم تسمع شيئاً فارفع صوت الوسائط في الهاتف.'}catch(e){$('setMsg').textContent='تعذّر تشغيل الصوت في هذا المتصفح.'}};
 $('go').onclick=start;$('end').onclick=finish;
 
 /* ---------- Evaluation ---------- */
