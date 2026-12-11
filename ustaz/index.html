@@ -111,6 +111,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  <input id="key" type="password" autocomplete="off" dir="ltr" placeholder="AIza...">
  <label for="voice">صوت الأستاذ</label>
  <select id="voice"><option value="Charon">رجالي هادئ</option><option value="Orus">رجالي حازم</option><option value="Kore">نسائي واضح</option><option value="Aoede">نسائي دافئ</option></select>
+ <label for="barge">مقاطعة الأستاذ أثناء كلامه</label>
+ <select id="barge"><option value="smart">ذكية: يتوقف إذا تكلّمت بوضوح</option><option value="off">معطّلة: يُكمل كلامه دائماً ثم يسمعك</option></select>
  <label for="pace">طول ردود الأستاذ</label>
  <select id="pace"><option value="short">قصيرة كالحوار الطبيعي</option><option value="mid">متوسطة مع شرح أكثر</option></select>
  <button class="sec" id="tone" style="width:100%;margin-top:14px">اختبار السماعة</button>
@@ -159,10 +161,10 @@ ${MAT}`;
 /* ---------- UI ---------- */
 let topic=$('topics').querySelector('[aria-pressed=true]').dataset.t;
 $('topics').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('topics').children].forEach(x=>x.setAttribute('aria-pressed',x===b));topic=b.dataset.t};
-const openSet=msg=>{$('key').value=store.get('key');$('voice').value=store.get('voice')||'Charon';$('pace').value=store.get('pace')||'short';$('setMsg').textContent=msg||'يُحفظ المفتاح في هذا الجهاز فقط، ولا يظهر لأحد.';$('set').hidden=false;$('key').focus()};
+const openSet=msg=>{$('key').value=store.get('key');$('voice').value=store.get('voice')||'Charon';$('pace').value=store.get('pace')||'short';$('barge').value=store.get('barge')||'smart';$('setMsg').textContent=msg||'يُحفظ المفتاح في هذا الجهاز فقط، ولا يظهر لأحد.';$('set').hidden=false;$('key').focus()};
 $('gear').onclick=()=>openSet();
 $('close').onclick=()=>$('set').hidden=true;
-$('save').onclick=()=>{store.set('key',$('key').value.trim());store.set('voice',$('voice').value);store.set('pace',$('pace').value);$('set').hidden=true;$('err').hidden=true};
+$('save').onclick=()=>{store.set('key',$('key').value.trim());store.set('voice',$('voice').value);store.set('pace',$('pace').value);store.set('barge',$('barge').value);$('set').hidden=true;$('err').hidden=true};
 const setState=(s,t,u)=>{$('orb').className='orb '+s;$('state').innerHTML='';const b=document.createElement('b');b.textContent=t;const sp=document.createElement('span');sp.textContent=u||'';$('state').append(b,sp)};
 const showErr=t=>{$('err').hidden=false;$('err').textContent=t};
 let capOn=true;$('capT').onclick=()=>{capOn=!capOn;$('log').hidden=!capOn;$('capT').textContent=capOn?'إخفاء النص':'إظهار النص'};
@@ -171,17 +173,30 @@ const bubble=(who)=>{const d=document.createElement('div');d.className='m '+(who
 const addText=(which,txt)=>{if(!txt)return;if(which==='s'){if(!curS)curS=bubble('s');curS.rec.text+=txt;curS.t.textContent=curS.rec.text}else{if(curS)curS=null;if(!curP)curP=bubble('p');curP.rec.text+=txt;curP.t.textContent=curP.rec.text}$('log').scrollTop=$('log').scrollHeight};
 
 /* ---------- Audio ---------- */
-const D={phase:'—',model:'',v:0,sent:0,msgs:0,aud:0,closes:[]};
-const diag=()=>{const e=$('diag');e.hidden=false;e.textContent=`${D.model||'-'} v${D.v} • ${D.phase} • sent ${D.sent} • msgs ${D.msgs} • audio ${D.aud}`+(D.closes.length?` • ${D.closes.slice(-2).join(' | ')}`:'')};
+const D={phase:'—',model:'',v:0,sent:0,msgs:0,aud:0,gate:0,barge:0,aec:'-',closes:[]};
+const diag=()=>{const e=$('diag');e.hidden=false;e.textContent=`${D.model||'-'} v${D.v} • ${D.phase} • sent ${D.sent} • msgs ${D.msgs} • audio ${D.aud} • gate ${D.gate} • barge ${D.barge} • aec ${D.aec}`+(D.closes.length?` • ${D.closes.slice(-2).join(' | ')}`:'')};
+let outG=null,pcA=null,pcB=null,aud=null,echo=0,loudN=0,learnN=0,win=[],wasProf=false,barging=false,recent=[];
 let actx=null,octx=null,stream=null,node=null,src=null,ws=null,live=false,playT=0,sources=[],level=0,tick=null,t0=0,modelIx=0,ready=false,closing=false;
 const WORKLET=`class C extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.acc=0;this.buf=new Int16Array(1600);this.n=0;this.sum=0;this.k=0}
 process(i){const ch=i[0]&&i[0][0];if(!ch)return true;for(let j=0;j<ch.length;j++){const v=ch[j];this.sum+=v*v;this.k++;this.acc+=1;if(this.acc>=this.r){this.acc-=this.r;const s=Math.max(-1,Math.min(1,v));this.buf[this.n++]=s<0?s*32768:s*32767;if(this.n===this.buf.length){this.port.postMessage({pcm:this.buf.slice(0),rms:Math.sqrt(this.sum/this.k)});this.n=0;this.sum=0;this.k=0}}}return true}}
 registerProcessor('c',C)`;
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
-const play=data=>{if(octx.state!=='running')octx.resume();D.aud++;const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
+const play=data=>{if(octx.state!=='running')octx.resume();D.aud++;const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(outG||octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
 const hush=()=>{sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[];playT=0};
 const speaking=()=>octx&&playT>octx.currentTime+.05;
+const profActive=()=>octx&&playT>octx.currentTime-.6;
+const setupOut=async()=>{outG=octx.createGain();
+ try{if(!window.RTCPeerConnection)throw 0;const dest=octx.createMediaStreamDestination();outG.connect(dest);
+  pcA=new RTCPeerConnection();pcB=new RTCPeerConnection();
+  pcA.onicecandidate=e=>{if(e.candidate)pcB.addIceCandidate(e.candidate).catch(()=>{})};pcB.onicecandidate=e=>{if(e.candidate)pcA.addIceCandidate(e.candidate).catch(()=>{})};
+  pcB.ontrack=e=>{aud.srcObject=e.streams[0]||new MediaStream([e.track]);aud.play().catch(()=>{})};
+  dest.stream.getAudioTracks().forEach(t=>pcA.addTrack(t,dest.stream));
+  const of=await pcA.createOffer();await pcA.setLocalDescription(of);await pcB.setRemoteDescription(of);
+  const an=await pcB.createAnswer();await pcB.setLocalDescription(an);await pcA.setRemoteDescription(an);
+  await new Promise((ok,no)=>{const t=setTimeout(()=>no(0),4000);const ck=()=>{if(pcA.connectionState==='connected'||pcA.iceConnectionState==='connected'||pcA.iceConnectionState==='completed'){clearTimeout(t);ok()}};pcA.onconnectionstatechange=ck;pcA.oniceconnectionstatechange=ck;ck()});
+  D.aec='on'}
+ catch(e){try{pcA&&pcA.close();pcB&&pcB.close()}catch(x){}pcA=pcB=null;try{outG.disconnect()}catch(x){}outG.connect(octx.destination);D.aec='off'}};
 
 /* ---------- Session ---------- */
 const send=o=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));if(o.realtimeInput&&o.realtimeInput.audio)D.sent++}};
@@ -222,19 +237,31 @@ const loop=()=>{if(!live)return;
  tick=requestAnimationFrame(loop)};
 const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخدمة أولاً مرة واحدة فقط، ثم اضغط «ابدأ النقاش».');return}
  $('err').hidden=true;
- try{actx=new AudioContext();octx=new AudioContext();actx.resume();octx.resume()}catch(e){showErr('المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
+ try{actx=new AudioContext();octx=new AudioContext();actx.resume();octx.resume();aud=new Audio();aud.autoplay=true;aud.setAttribute('playsinline','');aud.play().catch(()=>{})}catch(e){showErr('المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
  setState('wait','جارٍ التحضير','اسمح باستخدام الميكروفون إذا طُلب منك');
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})}
  catch(e){fail('لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم أعد المحاولة.');return}
  try{const url=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));await actx.audioWorklet.addModule(url);
   src=actx.createMediaStreamSource(stream);node=new AudioWorkletNode(actx,'c');
-  node.port.onmessage=e=>{level=level*.6+e.data.rms*.4;if(ready)send({realtimeInput:{audio:{data:b64(e.data.pcm.buffer),mimeType:'audio/pcm;rate=16000'}}})};
+  node.port.onmessage=e=>{const r=e.data.rms;if(!ready)return;
+   const pkt=pcm=>send({realtimeInput:{audio:{data:b64(pcm.buffer),mimeType:'audio/pcm;rate=16000'}}});
+   const pa=profActive();
+   if(pa&&!wasProf){learnN=6;echo*=.5;win=[]}wasProf=pa;
+   if(pa&&!barging){
+    recent.push(e.data.pcm);if(recent.length>5)recent.shift();
+    if(learnN>0){learnN--;echo=Math.max(r,echo*.97)}
+    else{const th=Math.max(.05,echo*1.6),hit=r>th;win.push(hit);if(win.length>5)win.shift();if(!hit)echo=Math.max(r,echo*.97);
+     if(store.get('barge')!=='off'&&win.filter(Boolean).length>=3){barging=true;D.barge++;hush();recent.forEach(pkt);recent=[];win=[];level=r;return}}
+    D.gate++;level=level*.8;pkt(new Int16Array(e.data.pcm.length));return}
+   if(!pa){barging=false;win=[];recent=[]}
+   level=level*.6+r*.4;pkt(e.data.pcm)};
   src.connect(node);const z=actx.createGain();z.gain.value=0;node.connect(z);z.connect(actx.destination)}
  catch(e){fail('تعذّر تشغيل الميكروفون في هذا المتصفح.');return}
+ await setupOut();echo=0;loudN=0;learnN=0;win=[];wasProf=false;barging=false;recent=[];D.gate=0;D.barge=0;
  live=true;closing=false;modelIx=0;variant=0;D.sent=0;D.msgs=0;D.aud=0;D.closes=[];log.length=0;$('log').innerHTML='';curS=curP=null;
  $('pick').hidden=true;$('bar').hidden=false;$('log').hidden=!capOn;$('note').textContent='تكلّم متى شئت، وقاطع الأستاذ إن أردت. لا تحتاج إلى أي زر.';
  setState('wait','جارٍ الاتصال بالأستاذ','');connect();tick=requestAnimationFrame(loop)};
-const stopAll=()=>{live=false;closing=true;clearTimeout(kick);cancelAnimationFrame(tick);try{ws&&ws.close()}catch(e){}ws=null;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;$('orb').style.transform='';$('timer').hidden=true};
+const stopAll=()=>{live=false;closing=true;clearTimeout(kick);cancelAnimationFrame(tick);try{ws&&ws.close()}catch(e){}ws=null;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;try{pcA&&pcA.close();pcB&&pcB.close()}catch(e){}pcA=pcB=null;try{aud&&(aud.pause(),aud.srcObject=null)}catch(e){}try{octx&&octx.close()}catch(e){}octx=null;outG=null;$('orb').style.transform='';$('timer').hidden=true};
 const fail=(t,key)=>{stopAll();showErr(t);reset();if(key)openSet()};
 const reset=()=>{$('pick').hidden=false;$('bar').hidden=true;setState('','أستاذ المساق','يناقشك بصوته كأنه أمامك، ولا يتكلم إلا من مادة المساق');$('note').textContent='بعد البدء لا تحتاج إلى أي زر: تكلّم متى شئت، وقاطع الأستاذ إن أردت.'};
 const finish=()=>{const hadTalk=log.some(r=>r.who==='s'&&r.text.trim().length>8);stopAll();reset();if(hadTalk)evaluate();else showErr('انتهى النقاش. تحدّث مع الأستاذ قليلاً لتحصل على تقييم.')};
