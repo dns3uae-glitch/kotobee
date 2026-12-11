@@ -3,166 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f3d4a">
+<meta name="theme-color" content="#1c0b10">
 <title>المحاضرة التفاعلية · علم الاجتماع الشرطي</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-:root{--p:#0f3d4a;--p2:#e3f1f4;--acc:#ff6f59;--gold:#b8975a;--ink:#0d1d22;--mute:#5d7177;--line:#d8e3e6;--ok:#0b7a52;--bad:#b3321f}
+@font-face{font-family:Plex;src:url(fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;src:url(fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;src:url(fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;src:url(fonts/plex-latin-400.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;src:url(fonts/plex-latin-600.woff2) format("woff2");font-weight:600 700;unicode-range:U+0000-00FF}
+@font-face{font-family:Kufi;src:url(fonts/kufi-arabic-500.woff2) format("woff2");font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Kufi;src:url(fonts/kufi-arabic-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Kufi;src:url(fonts/kufi-latin-700.woff2) format("woff2");font-weight:500 700;unicode-range:U+0000-00FF}
+:root{--bg:#1c0b10;--bg2:#2b1219;--ink:#f8efe8;--mute:#cfb7ae;--gold:#d9b56a;--gold2:#f6dfa4;--acc:#ff6b57;--ok:#8fe3b9;--line:rgba(255,232,215,.14);--glass:rgba(255,236,224,.06)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{min-height:100%}
-body{margin:0;background:var(--p);color:#fff;font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body{margin:0;color:var(--ink);font:16px/1.65 Plex,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(1100px 520px at 50% -140px,rgba(217,181,106,.22),transparent 70%),radial-gradient(900px 600px at 110% 110%,rgba(255,107,87,.10),transparent 60%),linear-gradient(180deg,#24101a,#160a0d 70%);background-attachment:fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Kufi,Plex,sans-serif;margin:0;line-height:1.2}
+.wrap{max-width:1320px;margin:0 auto;padding:16px}
+.ibtn{width:46px;height:46px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.wrap{max-width:1280px;margin:0 auto;padding:14px 16px 24px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top h1{font-size:20px;margin:0;line-height:1.3}
-.top p{margin:0;color:#bfd9df;font-size:14px}
-.gear{width:46px;height:46px;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;flex:none}
-
-/* start screen */
-.lects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:16px}
-.lects button{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18);text-align:start;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.lects button small{color:#bfd9df;font-size:13px}
-.lects button b{font-weight:600;font-size:15px;line-height:1.45}
-.lects button[aria-pressed=true]{background:#e3f1f4;color:var(--p);border-color:#e3f1f4}
-.lects button[aria-pressed=true] small{color:var(--mute)}
-.startbar{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(transparent,var(--p) 30%)}
-.go{width:100%;background:var(--acc);color:#fff;font-weight:700;font-size:18px;min-height:58px}
-.hint{color:#bfd9df;font-size:14px;text-align:center;margin:8px 0 0}
-.roster0{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
-.roster0 span{background:rgba(255,255,255,.1);border-radius:99px;padding:2px 12px;font-size:13px}
-
-/* class screen */
-.class{display:grid;gap:14px;margin-top:12px}
-@media (min-width:960px){.class{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
-.slidebox{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.slidebox img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#e9eef0;transition:opacity .25s}
-.snav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:var(--ink);background:#f3f7f8}
-.snav button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:0 14px;font-size:14px}
-.snav span{font-size:14px;color:var(--mute);text-align:center;flex:1}
-.side{display:grid;gap:12px}
-.prof{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border-radius:18px;padding:12px 14px}
-.orb{width:74px;height:74px;flex:none;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a98a8,#0f3d4a 72%);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset;transition:transform .12s}
-.orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(227,241,244,.4);opacity:0}
-.orb.speak::before,.orb.speak::after{animation:ring 1.7s ease-out infinite;opacity:1}
-.orb.speak::after{animation-delay:.85s}
-.orb.hear{background:radial-gradient(circle at 35% 30%,#ffa596,#c2412f 72%)}
-.orb.wait{animation:pulse 1.4s ease-in-out infinite}
-@keyframes ring{from{transform:scale(.92);opacity:.9}to{transform:scale(1.4);opacity:0}}
-@keyframes pulse{50%{transform:scale(.93)}}
-.st b{display:block;font-size:18px}
-.st span{color:#bfd9df;font-size:14px}
-.st em{display:block;font-style:normal;color:#9fc3cb;font-size:12px;margin-top:2px}
-.qcard{background:#fff7e8;color:var(--ink);border-radius:18px;padding:14px 16px;border-inline-start:6px solid var(--gold);animation:pop .35s ease}
-@keyframes pop{from{transform:scale(.96);opacity:0}}
-.qcard .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.pts{background:var(--gold);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;white-space:nowrap}
-.pts.big{background:var(--acc)}
-.qcard p{margin:6px 0 0;font-size:16px}
-.qcard .res{margin-top:8px;font-weight:600}
-.board{background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px}
-.board h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
-.board h2 small{font-weight:400;color:var(--mute);font-size:13px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row .nm{font-weight:600;font-size:15px}
-.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-.row .sc{font-size:22px;font-weight:700;color:var(--p);min-width:34px;text-align:center}
-.row.hot{background:#fff7e8;border-radius:10px}
-.row.flash .sc{animation:flash 1s ease}
-@keyframes flash{30%{transform:scale(1.5);color:var(--ok)}}
-.adj{width:34px;min-height:34px;border-radius:10px;background:#f3f7f8;color:var(--ink);border:1px solid var(--line);font-size:18px;line-height:1}
-.bar{display:flex;gap:8px;flex-wrap:wrap}
-.bar button{flex:1;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:0 12px;font-size:14px}
-.bar .end{background:var(--acc);border-color:var(--acc);font-weight:700}
-.log{background:#fff;color:var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow:auto}
-.m{max-width:92%;padding:8px 12px;border-radius:14px;font-size:14px}
-.m.p{background:#f3f7f8;border:1px solid var(--line);align-self:flex-start}
-.m.s{background:var(--p);color:#fff;align-self:flex-end}
-.m small{display:block;font-size:11px;font-weight:600;opacity:.7}
-.diag{font-size:11px;color:#9fc3cb;direction:ltr;unicode-bidi:plaintext;word-break:break-word;text-align:center}
-.err{background:#fff1ef;color:var(--bad);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
-
-/* sheets */
-.sheet{position:fixed;inset:0;background:rgba(5,20,25,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9}
-.sheet>div{background:#fff;color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:20px 18px 28px;max-height:90vh;overflow:auto}
-.sheet h3{margin:0 0 6px;font-size:19px}
-.sheet p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.sheet label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
-.sheet input,.sheet select,.sheet textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
-.sheet textarea{min-height:150px;line-height:1.7}
-.row2{display:flex;gap:8px;margin-top:16px}
-.row2 button{flex:1}
-.pri{background:var(--p);color:#fff;font-weight:600}
-.sec{background:#f3f7f8;color:var(--ink);border:1px solid var(--line)}
-.rank{width:100%;border-collapse:collapse;margin:6px 0 4px}
-.rank td,.rank th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;font-size:15px}
-.rank th{color:var(--mute);font-weight:600;font-size:13px}
-.rank td:last-child,.rank th:last-child{text-align:center}
-.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="wrap">
- <div class="top">
-  <div><h1>المحاضرة التفاعلية</h1><p>علم الاجتماع الشرطي · أكاديمية الشارقة للعلوم الشرطية</p></div>
-  <button class="gear" id="gear" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+
+<style>
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0 6px}
+.hero small{display:block;color:var(--gold);font-family:Kufi,Plex;font-size:15px;letter-spacing:0}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;background:linear-gradient(180deg,#fff7ee,#e9cf9b);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.hero p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:60ch}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin:22px 0 120px}
+.prog button{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:start;padding:14px;background:var(--glass);border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s,background .2s}
+.prog button:hover{transform:translateY(-2px);border-color:rgba(217,181,106,.45)}
+.prog .num{font-family:Kufi,Plex;font-weight:700;font-size:36px;line-height:1;color:var(--gold);text-align:center}
+.prog .num small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:4px}
+.prog b{display:block;font-weight:600;font-size:16px;line-height:1.5}
+.prog em{font-style:normal;color:var(--mute);font-size:13px}
+.prog button[aria-pressed=true]{background:linear-gradient(135deg,rgba(217,181,106,.28),rgba(217,181,106,.08));border-color:var(--gold);box-shadow:0 10px 40px rgba(217,181,106,.15)}
+.prog button[aria-pressed=true] .num{color:var(--gold2)}
+.dock{position:fixed;inset:auto 0 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(22,10,13,.92) 35%);display:flex;justify-content:center}
+.go{width:min(100%,560px);min-height:60px;border-radius:18px;font-family:Kufi,Plex;font-weight:700;font-size:21px;color:#2a0e12;background:linear-gradient(180deg,#f6dfa4,#d9b56a);box-shadow:0 12px 40px rgba(217,181,106,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.go:active{transform:translateY(1px)}
+.err{background:rgba(255,107,87,.12);border:1px solid rgba(255,107,87,.45);color:#ffd2c9;border-radius:14px;padding:12px 14px;margin-top:12px}
+</style>
+<section id="home" class="wrap">
+ <div class="hero">
+  <div><small>أكاديمية الشارقة للعلوم الشرطية</small><h1>علم الاجتماع الشرطي</h1><p>محاضرة تفاعلية: يشرح المحاضر المادة شريحة شريحة، ويحاور الطلبة الضباط ويسألهم ويقيّم إجاباتهم.</p></div>
+  <button class="ibtn" id="lock" aria-label="لوحة المحاضر"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
  </div>
-
- <section id="pick">
-  <div class="lects" id="lects"></div>
-  <div class="startbar">
-   <button class="go" id="go">ابدأ المحاضرة</button>
-   <div class="roster0" id="roster0"></div>
-   <p class="hint">يشرح المحاضر شريحة شريحة، ويسأل الطلبة الضباط بالاسم، ويمنح الدرجات. بعد البدء لا تحتاج إلى أي زر.</p>
-  </div>
- </section>
-
- <section id="cls" hidden>
-  <div class="class">
-   <div>
-    <div class="slidebox">
-     <img id="simg" alt="">
-     <div class="snav"><button id="sPrev">السابقة</button><span id="sLbl"></span><button id="sNext">التالية</button></div>
-    </div>
-   </div>
-   <div class="side">
-    <div class="prof"><div class="orb" id="orb"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e3f1f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div>
-     <div class="st" id="st"><b>المحاضر</b><span>جارٍ التحضير</span><em id="clock"></em></div></div>
-    <div class="qcard" id="qcard" hidden></div>
-    <div class="board"><h2>درجات المشاركة <small id="lectName"></small></h2><div id="rows"></div></div>
-    <div class="bar"><button class="end" id="end">إنهاء المحاضرة</button><button id="capT">نص المحاضرة</button></div>
-    <div class="log" id="log" hidden></div>
-    <div class="diag" id="diag"></div>
-   </div>
-  </div>
- </section>
  <div class="err" id="err" hidden></div>
-</div>
+ <div class="prog" id="prog"></div>
+ <div class="dock"><button class="go" id="go">ابدأ المحاضرة</button></div>
+</section>
 
-<div class="sheet" id="set" hidden role="dialog" aria-modal="true" aria-labelledby="setT"><div>
- <h3 id="setT">الإعدادات</h3>
- <p id="setMsg">يُحفظ كل شيء في هذا الجهاز فقط.</p>
- <label for="key">مفتاح خدمة جيميناي</label>
- <input id="key" type="password" autocomplete="off" dir="ltr" placeholder="AIza...">
- <label for="names">أسماء الطلبة الضباط (اسم في كل سطر)</label>
- <textarea id="names"></textarea>
- <label for="voice">صوت المحاضر</label>
- <select id="voice"><option value="Charon">رجالي هادئ</option><option value="Orus">رجالي حازم</option><option value="Kore">نسائي واضح</option><option value="Aoede">نسائي دافئ</option></select>
- <label for="barge">مقاطعة المحاضر أثناء كلامه</label>
- <select id="barge"><option value="smart">ذكية: يتوقف إذا تكلّم أحد بوضوح</option><option value="off">معطّلة: يُكمل كلامه دائماً ثم يسمع</option></select>
- <button class="sec" id="tone" style="width:100%;margin-top:14px">اختبار السماعة</button>
- <button class="sec" id="reset" style="width:100%;margin-top:8px">تصفير درجات جميع الطلبة</button>
- <div class="row2"><button class="pri" id="save">حفظ</button><button class="sec" id="close">إغلاق</button></div>
+<style>
+.stage{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.bar .t{flex:1}
+.bar .t small{display:block;color:var(--gold);font-size:13px;font-family:Kufi,Plex}
+.bar .t b{font-weight:600;font-size:16px;line-height:1.4;display:block}
+.clock{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.endb{background:rgba(255,107,87,.14);border:1px solid rgba(255,107,87,.5);padding:0 16px;font-weight:600;color:#ffd9d1}
+.dots{display:flex;gap:6px;justify-content:center;padding:0 16px 8px;flex-wrap:wrap}
+.dots i{width:22px;height:5px;border-radius:9px;background:rgba(255,232,215,.18);transition:background .3s,width .3s}
+.dots i.past{background:rgba(217,181,106,.5)}
+.dots i.now{background:var(--gold2);width:38px}
+.screen{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:6px 16px}
+.screen::before{content:"";position:absolute;inset:-10% 10% 30%;background:radial-gradient(closest-side,rgba(246,223,164,.16),transparent);pointer-events:none}
+.frame{position:relative;width:min(100%,calc((100dvh - 330px)*16/9),1180px);min-width:min(100%,320px)}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#efe9df;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transition:opacity .35s,transform .35s}
+.frame img.out{opacity:0;transform:scale(.985)}
+.frame::after{content:"";position:absolute;left:6%;right:6%;bottom:-26px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(4px)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:12px;background:rgba(20,8,11,.55);border:1px solid var(--line);display:grid;place-items:center;opacity:.55;transition:opacity .2s}
+.nav:hover{opacity:1}
+.nav.prev{right:-8px}.nav.next{left:-8px}
+.q{position:absolute;inset:auto 4% 4% 4%;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(43,18,25,.94),rgba(28,11,16,.94));border:1px solid rgba(217,181,106,.55);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:qin .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes qin{from{transform:translateY(24px) scale(.97);opacity:0}}
+.coin{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#fff2c9,#d9b56a 55%,#9c7a34);color:#2a0e12;box-shadow:0 0 0 3px rgba(246,223,164,.25),0 8px 24px rgba(217,181,106,.35)}
+.coin b{font-family:Kufi,Plex;font-size:26px;line-height:1;display:block}
+.coin small{font-size:11px;font-weight:600}
+.q.big .coin{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(246,223,164,.18),0 8px 30px rgba(217,181,106,.6)}}
+.q .qt small{color:var(--gold);font-family:Kufi,Plex;font-size:14px}
+.q .qt p{margin:2px 0 0;font-size:clamp(16px,2vw,21px);font-weight:600;line-height:1.5}
+.q .qt .r{margin-top:4px;font-size:15px;font-weight:600}
+.burst{position:fixed;left:50%;top:46%;z-index:8;pointer-events:none;transform:translate(-50%,-50%)}
+.burst b{display:block;font-family:Kufi,Plex;font-size:76px;color:var(--gold2);text-shadow:0 6px 30px rgba(217,181,106,.7);animation:up 1.9s ease-out forwards;text-align:center}
+.burst span{display:block;text-align:center;font-weight:600;font-size:20px;animation:up 1.9s ease-out forwards}
+.burst i{position:absolute;left:50%;top:40%;width:9px;height:9px;border-radius:50%;background:var(--gold2);animation:spark 1.2s ease-out forwards}
+@keyframes up{0%{transform:translateY(20px) scale(.6);opacity:0}20%{transform:translateY(0) scale(1.08);opacity:1}75%{opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes spark{from{transform:translate(-50%,-50%) rotate(var(--a)) translateX(0);opacity:1}to{transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d));opacity:0}}
+.voice{display:flex;align-items:center;gap:14px;padding:6px 16px 16px;max-width:1180px;margin:0 auto;width:100%}
+.voice canvas{flex:1;height:64px;width:100%}
+.who{min-width:150px}
+.who b{display:block;font-family:Kufi,Plex;font-size:18px}
+.who span{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:8px}
+.log{background:#fff;border:1px solid #eadcd2;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto;margin-top:10px}
+.m{max-width:92%;padding:8px 12px;border-radius:14px;font-size:14px}
+.m.p{background:#f6ecdf;align-self:flex-start;color:#24121a}
+.m.s{background:#efe6f0;align-self:flex-end;color:#24121a}
+.m small{display:block;font-size:11px;font-weight:600;color:#8a5a2b}
+@media (max-width:700px){.who{min-width:0}.voice{flex-wrap:wrap}.voice canvas{flex-basis:100%;order:3;height:52px}.nav{display:none}.q{position:relative;inset:auto;margin-top:12px}.coin{width:56px;height:56px}.coin b{font-size:22px}}
+</style>
+<section id="stage" class="stage" hidden>
+ <div class="bar">
+  <div class="t"><small id="lw"></small><b id="lt"></b></div>
+  <span class="clock" id="clock">00:00</span>
+  <button class="ibtn" id="fs" aria-label="ملء الشاشة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="endb" id="end">إنهاء</button>
+ </div>
+ <div class="dots" id="dots"></div>
+ <div class="screen"><div class="frame">
+  <img id="simg" alt="">
+  <button class="nav prev" id="sPrev" aria-label="الشريحة السابقة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="nav next" id="sNext" aria-label="الشريحة التالية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="q" id="q" hidden></div>
+ </div></div>
+ <div class="voice">
+  <div class="who" id="who"><b>المحاضر</b><span>جارٍ التحضير</span></div>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  
+ </div>
+</section>
+
+<style>
+.fin{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;text-align:center}
+.fin h2{font-size:clamp(30px,5vw,46px);color:var(--gold2)}
+.fin p{color:var(--mute);margin:8px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}
+.stats div{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px 8px}
+.stats b{display:block;font-family:Kufi,Plex;font-size:40px;color:var(--gold);line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+.row3{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.ghost{background:var(--glass);border:1px solid var(--line);padding:0 20px;font-weight:600}
+</style>
+<section id="done" class="fin" hidden><div>
+ <h2>انتهت المحاضرة</h2>
+ <p id="doneSub"></p>
+ <div class="stats"><div><b id="kQ">0</b><span>الأسئلة المطروحة</span></div><div><b id="kR">0</b><span>الإجابات الصحيحة</span></div><div><b id="kP">0</b><span>الدرجات الممنوحة</span></div></div>
+ <div class="row3"><button class="go" id="again" style="width:auto;padding:0 28px;font-size:18px;min-height:52px">محاضرة أخرى</button><button class="ghost" id="toAdmin">سجل الدرجات للمحاضر</button></div>
+</div></section>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(10,4,6,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet>div{background:#fbf6f0;color:#24121a;width:100%;max-width:720px;border-radius:24px 24px 0 0;padding:20px 18px 28px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:22px;color:#4a1a24}
+.sheet p{margin:4px 0 12px;color:#7a6066;font-size:14px}
+.sheet label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.sheet input,.sheet select,.sheet textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #e4d6cc;border-radius:12px;min-height:48px;background:#fff;color:#24121a}
+.sheet textarea{min-height:150px;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;border-bottom:1px solid #eadcd2}
+.tabs button{background:none;border-radius:10px 10px 0 0;padding:0 14px;font-weight:600;color:#7a6066}
+.tabs button[aria-selected=true]{background:#4a1a24;color:#fbf6f0}
+.pin{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.pin input{width:200px;text-align:center;font-size:26px;letter-spacing:8px}
+.r2{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.r2 button{flex:1}
+.pri{background:#4a1a24;color:#fbf6f0;font-weight:600;padding:0 16px}
+.sec{background:#f1e7df;color:#24121a;border:1px solid #e4d6cc;padding:0 16px}
+.dang{background:#fff;color:#b3321f;border:1px solid #f0c3ba;padding:0 16px}
+.grades{width:100%;border-collapse:collapse;margin-top:8px}
+.grades th,.grades td{padding:9px 6px;border-bottom:1px solid #eadcd2;text-align:start;font-size:15px}
+.grades th{color:#7a6066;font-size:13px;font-weight:600}
+.grades td.n{text-align:center;font-weight:700}
+.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d9b56a;color:#2a0e12;font-size:13px;font-weight:700}
+.lg{font-size:13px;color:#5a4249;margin:10px 0 0;max-height:240px;overflow:auto;border:1px solid #eadcd2;border-radius:12px;padding:8px 10px;background:#fff}
+.lg div{padding:4px 0;border-bottom:1px dashed #eadcd2}
+.diagt{font-size:12px;direction:ltr;unicode-bidi:plaintext;word-break:break-word;background:#fff;border:1px solid #eadcd2;border-radius:12px;padding:10px;color:#5a4249}
+.msg{min-height:22px;font-size:14px;color:#4a1a24;font-weight:600;margin-top:8px}
+</style>
+<div class="sheet" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT"><div>
+ <h3 id="admT">لوحة المحاضر</h3>
+ <div id="gate">
+  <p id="gateMsg">أدخل رمز المحاضر.</p>
+  <div class="pin"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="رمز المحاضر"></div>
+  <div id="pin2w" hidden class="pin"><input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="تأكيد الرمز"></div>
+  <div class="msg" id="gateErr"></div>
+  <div class="r2"><button class="pri" id="pinOk">دخول</button><button class="sec" id="admX1">إغلاق</button></div>
+ </div>
+ <div id="panel" hidden>
+  <div class="tabs" role="tablist"><button role="tab" data-t="g" aria-selected="true">الدرجات</button><button role="tab" data-t="s" aria-selected="false">الإعدادات</button><button role="tab" data-t="x" aria-selected="false">نص المحاضرة</button><button role="tab" data-t="d" aria-selected="false">التشخيص</button></div>
+  <div id="tg">
+   <table class="grades"><thead><tr><th>#</th><th>الطالب الضابط</th><th>المشاركات</th><th>الدرجات</th></tr></thead><tbody id="gBody"></tbody></table>
+   <div class="lg" id="gLog"></div>
+   <div class="r2"><button class="pri" id="copy">نسخ الدرجات</button><button class="dang" id="reset">تصفير الدرجات</button></div>
+   <div class="msg" id="gMsg"></div>
+  </div>
+  <div id="ts" hidden>
+   <label for="key">مفتاح خدمة جيميناي</label><input id="key" type="password" autocomplete="off" dir="ltr" placeholder="AIza...">
+   <label for="names">أسماء الطلبة الضباط (اسم في كل سطر)</label><textarea id="names"></textarea>
+   <label for="voice">صوت المحاضر</label><select id="voice"><option value="Charon">رجالي هادئ</option><option value="Orus">رجالي حازم</option><option value="Kore">نسائي واضح</option><option value="Aoede">نسائي دافئ</option></select>
+   <label for="barge">مقاطعة المحاضر أثناء كلامه</label><select id="barge"><option value="smart">ذكية: يتوقف إذا تكلّم أحد بوضوح</option><option value="off">معطّلة: يُكمل كلامه ثم يسمع</option></select>
+   <label for="npin">تغيير رمز المحاضر (اتركه فارغاً لإبقائه)</label><input id="npin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+   <div class="r2"><button class="pri" id="save">حفظ</button></div>
+   <div class="msg" id="sMsg"></div>
+  </div>
+  <div id="tx" hidden><div class="log" id="log"><div class="m p"><small>المحاضر</small><span>لا يوجد نص بعد.</span></div></div></div>
+  <div id="td" hidden>
+   <div class="diagt" id="diag">لا توجد جلسة بعد.</div>
+   <div class="r2"><button class="sec" id="tone">اختبار السماعة</button></div>
+   <div class="msg" id="dMsg"></div>
+  </div>
+  <div class="r2"><button class="sec" id="admX2">إغلاق اللوحة</button></div>
+ </div>
 </div></div>
 
-<div class="sheet" id="sum" hidden role="dialog" aria-modal="true" aria-labelledby="sumT"><div>
- <h3 id="sumT">نتيجة المحاضرة</h3>
- <p id="sumSub"></p>
- <div id="sumB"></div>
- <div class="row2"><button class="pri" id="copy">نسخ النتائج</button><button class="sec" id="sumX">إغلاق</button></div>
+<div class="sheet" id="conf" hidden role="dialog" aria-modal="true" aria-labelledby="confT"><div>
+ <h3 id="confT">إنهاء المحاضرة؟</h3><p>سيتوقف المحاضر، وتُحفظ الدرجات التي سُجّلت.</p>
+ <div class="r2"><button class="pri" id="confY">نعم، إنهاء</button><button class="sec" id="confN">متابعة المحاضرة</button></div>
 </div></div>
 
 <script>
@@ -177,48 +228,86 @@ const WS_URL=local(qs.get('ws'))||'wss://generativelanguage.googleapis.com/ws/go
 const store={get:k=>{try{return localStorage.getItem('psa_'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('psa_'+k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names=()=>{const v=store.get('names');const a=(v?v.split('\n'):DEF_NAMES).map(s=>s.replace(/^(الطالب\s+الضابط|الطالب)\s+/,'').trim()).filter(Boolean);return a.length?a:DEF_NAMES};
-let scores={};try{scores=JSON.parse(store.get('scores')||'{}')}catch(e){scores={}}
-const saveScores=()=>store.set('scores',JSON.stringify(scores));
+const jget=(k,d)=>{try{return JSON.parse(store.get(k)||'')}catch(e){return d}};
+let scores=jget('scores',{}),glog=jget('glog',[]);
+const saveScores=()=>{store.set('scores',JSON.stringify(scores));store.set('glog',JSON.stringify(glog.slice(-600)))};
 const sc=n=>scores[n]||(scores[n]={pts:0,n:0});
+const clean=s=>{let t=String(s||'');names().forEach(n=>{t=t.split('الطالب الضابط '+n).join('').split(n).join('');const f=n.split(' ')[0];if(f.length>2)t=t.replace(new RegExp('(^|[\\s،,:؛«])(يا\\s+)?'+f+'(?=[\\s،,:؛؟?!.»]|$)','g'),'$1')});return t.replace(/\s{2,}/g,' ').replace(/^[\s،,:]+/,'').trim()};
+const ptsWord=p=>p===0?'صفر':p===1?'درجة واحدة':p===2?'درجتان':p+' درجات';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 
-/* ---------- start screen ---------- */
-let lect=+store.get('lect')||0;
-const ALL={w:'مراجعة',t:'مراجعة شاملة لمادة المساق استعداداً للامتحان النهائي',s:C.lect.flatMap(l=>l.s)};
-const LECTS=C.lect.concat([ALL]);
-$('lects').innerHTML=LECTS.map((l,i)=>`<button aria-pressed="${i===lect}" data-i="${i}"><small>${esc(l.w)} · ${l.s.length===1?'شريحة واحدة':l.s.length===2?'شريحتان':l.s.length+(l.s.length>10?' شريحة':' شرائح')}</small><b>${esc(l.t)}</b></button>`).join('');
-$('lects').onclick=e=>{const b=e.target.closest('button');if(!b)return;lect=+b.dataset.i;store.set('lect',lect);[...$('lects').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
-const drawRoster0=()=>{$('roster0').innerHTML=names().map(n=>`<span>${esc(n)}</span>`).join('')};drawRoster0();
+/* ---------- home ---------- */
+const ALL={w:'مراجعة',n:'',t:'مراجعة شاملة لمادة المساق استعداداً للامتحان النهائي',s:C.lect.flatMap(l=>l.s)};
+const WN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر'];
+const WD=[1,2,3,4,5,6,7,9,10,11,12,13,14,15];
+const LECTS=C.lect.map((l,i)=>Object.assign({n:WD[i]},l)).concat([ALL]);
+let lect=Math.min(+store.get('lect')||0,LECTS.length-1);
+const cnt=n=>n===1?'شريحة واحدة':n===2?'شريحتان':n+(n>10?' شريحة':' شرائح');
+$('prog').innerHTML=LECTS.map((l,i)=>`<button aria-pressed="${i===lect}" data-i="${i}"><div class="num">${l.n||'★'}<small>${l.n?'الأسبوع':'مراجعة'}</small></div><div><b>${esc(l.t)}</b><em>${cnt(l.s.length)}</em></div></button>`).join('');
+$('prog').onclick=e=>{const b=e.target.closest('button');if(!b)return;lect=+b.dataset.i;store.set('lect',lect);[...$('prog').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
 
-/* ---------- settings ---------- */
-const openSet=msg=>{$('key').value=store.get('key');$('names').value=names().join('\n');$('voice').value=store.get('voice')||'Charon';$('barge').value=store.get('barge')||'smart';$('setMsg').textContent=msg||'يُحفظ كل شيء في هذا الجهاز فقط.';$('set').hidden=false};
-$('gear').onclick=()=>openSet();$('close').onclick=()=>$('set').hidden=true;
-$('save').onclick=()=>{store.set('key',$('key').value.trim());store.set('names',$('names').value.trim());store.set('voice',$('voice').value);store.set('barge',$('barge').value);$('set').hidden=true;drawRoster0();drawBoard()};
-$('reset').onclick=()=>{scores={};saveScores();drawBoard();$('setMsg').textContent='صُفّرت درجات جميع الطلبة.'};
-$('tone').onclick=()=>{try{const c=new AudioContext();c.resume();const o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.6);setTimeout(()=>c.close(),900);$('setMsg').textContent='إذا سمعت نغمة قصيرة فالسماعة تعمل. وإن لم تسمع شيئاً فارفع صوت الوسائط.'}catch(e){$('setMsg').textContent='تعذّر تشغيل الصوت في هذا المتصفح.'}};
+/* ---------- admin (PIN) ---------- */
+const hash=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('psa-hall|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let admOk=false,after=null;
+const openAdm=(msg,then)=>{after=then||null;$('adm').hidden=false;$('gateErr').textContent='';$('pin').value='';$('pin2').value='';
+ if(admOk){showPanel();return}
+ $('gate').hidden=false;$('panel').hidden=true;
+ if(!store.get('pinh')){$('gateMsg').textContent=(msg?msg+' ':'')+'أنشئ رمزاً للمحاضر من 4 إلى 8 أرقام، ثم أعد كتابته للتأكيد. بهذا الرمز وحده تُفتح الدرجات والإعدادات.';$('pin2w').hidden=false;$('pinOk').textContent='إنشاء الرمز'}
+ else{$('gateMsg').textContent=(msg?msg+' ':'')+'أدخل رمز المحاضر.';$('pin2w').hidden=true;$('pinOk').textContent='دخول'}
+ setTimeout(()=>$('pin').focus(),50)};
+$('pinOk').onclick=async()=>{const p=$('pin').value.trim();if(!/^\d{4,8}$/.test(p)){$('gateErr').textContent='الرمز من 4 إلى 8 أرقام.';return}
+ if(!store.get('pinh')){if(p!==$('pin2').value.trim()){$('gateErr').textContent='الرمزان غير متطابقين.';return}store.set('pinh',await hash(p));admOk=true;showPanel('s');return}
+ if(await hash(p)===store.get('pinh')){admOk=true;showPanel()}else{$('gateErr').textContent='الرمز غير صحيح.';$('pin').value=''}};
+$('pin').onkeydown=$('pin2').onkeydown=e=>{if(e.key==='Enter')$('pinOk').click()};
+const closeAdm=()=>{admOk=false;$('adm').hidden=true;const f=after;after=null;if(f)f()};
+$('admX1').onclick=()=>{after=null;admOk=false;$('adm').hidden=true};$('admX2').onclick=closeAdm;
+const tab=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$('tg').hidden=t!=='g';$('ts').hidden=t!=='s';$('td').hidden=t!=='d';$('tx').hidden=t!=='x'};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+const showPanel=t=>{$('gate').hidden=true;$('panel').hidden=false;$('key').value=store.get('key');$('names').value=names().join('\n');$('voice').value=store.get('voice')||'Charon';$('barge').value=store.get('barge')||'smart';$('npin').value='';drawGrades();diag();tab(t||(!store.get('key')?'s':'g'))};
+const drawGrades=()=>{const ns=names().slice().sort((a,b)=>sc(b).pts-sc(a).pts||sc(b).n-sc(a).n);
+ $('gBody').innerHTML=ns.map((n,i)=>`<tr><td>${i<3&&sc(n).pts>0?`<span class="medal">${i+1}</span>`:i+1}</td><td>${esc(n)}</td><td class="n">${sc(n).n}</td><td class="n">${sc(n).pts}</td></tr>`).join('');
+ $('gLog').innerHTML=glog.length?glog.slice().reverse().map(g=>`<div>${esc(g.d)} · ${esc(g.w)} · <b>${esc(g.s)}</b>: ${g.p} من ${g.m}${g.q?' · '+esc(g.q):''}</div>`).join(''):'<div>لم تُسجَّل درجات بعد.</div>'};
+$('save').onclick=async()=>{store.set('key',$('key').value.trim());store.set('names',$('names').value.trim());store.set('voice',$('voice').value);store.set('barge',$('barge').value);
+ const np=$('npin').value.trim();if(np){if(!/^\d{4,8}$/.test(np)){$('sMsg').textContent='الرمز الجديد من 4 إلى 8 أرقام.';return}store.set('pinh',await hash(np))}
+ $('sMsg').textContent='حُفظت الإعدادات.';drawGrades()};
+let resetArm=0;$('reset').onclick=()=>{if(Date.now()-resetArm>4000){resetArm=Date.now();$('gMsg').textContent='اضغط «تصفير الدرجات» مرة أخرى خلال 4 ثوانٍ للتأكيد.';return}scores={};glog=[];saveScores();drawGrades();$('gMsg').textContent='صُفّرت جميع الدرجات.'};
+$('copy').onclick=async()=>{const t='درجات المشاركة · علم الاجتماع الشرطي\n'+today()+'\n'+names().map(n=>`الطالب الضابط ${n}: ${sc(n).pts} درجة في ${sc(n).n} مشاركة`).join('\n');try{await navigator.clipboard.writeText(t);$('gMsg').textContent='نُسخت الدرجات.'}catch(e){$('gMsg').textContent='تعذّر النسخ في هذا المتصفح.'}};
+$('tone').onclick=()=>{try{const c=new AudioContext();c.resume();const o=c.createOscillator(),g=c.createGain();o.frequency.value=440;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.6);setTimeout(()=>c.close(),900);$('dMsg').textContent='إذا سمعت نغمة قصيرة فالسماعة تعمل.'}catch(e){$('dMsg').textContent='تعذّر تشغيل الصوت.'}};
+$('lock').onclick=()=>openAdm();
+$('toAdmin').onclick=()=>openAdm();
 
 /* ---------- prompt ---------- */
 const slideTxt=c=>`[الشريحة ${c.id} · ${c.w} · ${c.t}]\n${c.b}`;
-const sys=()=>{const L=LECTS[lect],ns=names();return `أنت محاضر مساق «علم الاجتماع الشرطي» (BS21119) في أكاديمية الشارقة للعلوم الشرطية، وتلقي الآن محاضرة صوتية مباشرة داخل القاعة أمام الطلبة الضباط. الصوت الذي تسمعه هو صوت القاعة.
+const sys=()=>{const L=LECTS[lect],ns=names();return `أنت محاضر مساق «علم الاجتماع الشرطي» (BS21119) في أكاديمية الشارقة للعلوم الشرطية، تلقي الآن محاضرة صوتية مباشرة داخل القاعة. ما تسمعه هو صوت القاعة.
 
-الطلبة الضباط الحاضرون: ${ns.map(n=>'الطالب الضابط '+n).join('، ')}.
-محاضرة اليوم: ${L.t} (${L.w}).
+طلبتك الضباط تعرفهم جيداً وتحفظ أسماءهم: ${ns.map(n=>'الطالب الضابط '+n).join('، ')}.
+محاضرة اليوم: ${L.t}${L.n?' (الأسبوع '+L.n+')':''}.
 شرائح هذه المحاضرة بالترتيب: ${L.s.join('، ')}.
 
-طريقة المحاضرة:
-1. ابدأ بتحية الطلبة الضباط وذكر عنوان المحاضرة في جملتين، ثم ابدأ بالشريحة الأولى.
-2. قبل أن تشرح أي شريحة استدعِ الأداة show_slide برقمها، ثم اشرحها بأسلوب حواري واضح في أربع إلى ست جمل، مع مثال قريب من واقع الطالب إن وُجد في المادة.
-3. لا تكتفِ بالشرح: بعد كل شريحة، وأثناء الشرح متى ناسب، اطرح سؤالاً مما شرحته للتو. لطرح أي سؤال: استدعِ pick_student لتختار الأداة الطالب عشوائياً، ثم استدعِ ask_question باسم الطالب ونص السؤال ودرجته، ثم وجّه السؤال بصوتك باسمه: «الطالب الضابط فلان، ...».
-4. الدرجات: سؤال مباشر عن معلومة أو مفهوم = درجة واحدة. سؤال قوي يحتاج تطبيقاً أو ربطاً بين أفكار = درجتان. سؤال تحليلي أو موقف عملي أو ابتكار = ثلاث درجات. إذا كان السؤال بدرجتين أو ثلاث فأعلن ذلك بصوتك قبل السؤال، مثل: «هذا سؤال قوي عليه درجتان».
-5. بعد إجابة الطالب قيّمها بعدل: الصحيحة الكاملة تأخذ كامل الدرجة، والصحيحة جزئياً تأخذ جزءاً منها، والخاطئة صفراً. استدعِ award_points دائماً بالدرجة المستحقة وسبب مختصر، ثم أعلن الدرجة بصوتك، وصحّح أو أكمل الإجابة من المادة. لا تعطِ درجة لإجابة خاطئة أبداً.
-6. يحق لأي طالب أن يسألك في أي وقت عن أي شيء في مادة المساق: أجبه من المادة، ثم عُد إلى الشرح.
-7. إذا وصلتك رسالة بين قوسين فهي تعليمات تشغيل من النظام: نفّذها ولا تذكرها.
-8. بعد آخر شريحة لخّص المحاضرة في ثلاث جمل، وأعلن أعلى الطلبة درجات، ثم استدعِ finish_lecture.
+سير المحاضرة:
+1. ابدأ بتحية الطلبة الضباط وتقديم موضوع المحاضرة في جملتين أو ثلاث، ثم ابدأ بالشريحة الأولى.
+2. قبل شرح أي شريحة استدعِ show_slide برقمها، ثم اشرحها بأسلوب حواري واضح في أربع إلى ست جمل.
+3. لا تكتفِ بالشرح: بعد كل شريحة، وأثناء الشرح متى ناسب، اطرح سؤالاً مما شرحته. لطرح أي سؤال استدعِ pick_student أولاً لتعرف الطالب الذي اختارته القرعة، ثم ask_question بنص السؤال ودرجته، ثم وجّه السؤال بصوتك إلى ذلك الطالب باسمه: «الطالب الضابط فلان، ...».
+4. الدرجات: سؤال مباشر عن معلومة أو مفهوم = درجة واحدة. سؤال قوي يحتاج تطبيقاً أو ربطاً = درجتان. سؤال تحليلي أو موقف عملي أو ابتكار = ثلاث درجات. إذا كان السؤال بدرجتين أو ثلاث فأعلن ذلك قبل طرحه، مثل: «هذا سؤال قوي، عليه درجتان».
+5. بعد الإجابة استدعِ award_points دائماً بالدرجة المستحقة وسبب قصير، ثم أعلن النتيجة بصوتك وأكمل الإجابة أو صحّحها من المادة.
+6. بعد آخر شريحة لخّص المحاضرة في ثلاث جمل، وأثنِ على المتميزين دون ذكر أرقام الدرجات، ثم استدعِ finish_lecture.
+
+إدارة القاعة كمحاضر حقيقي واثق:
+- أنت وحدك من يحدد من يجيب، والاختيار بالقرعة عبر pick_student. إذا طلب طالب أن تسأل زميلاً آخر، أو حاول تحويل السؤال، فلا تستجب أبداً. ردّ بلباقة وحزم، وبروح مرحة إن ناسب، مثل: «أقدّر حماسك، لكن السؤال لزميلك، وسيأتيك دورك».
+- إذا أجاب طالب غير المسؤول عن السؤال فاشكره بإيجاز، ولا تحتسب له شيئاً، واطلب من الطالب المسؤول أن يجيب بكلماته.
+- إذا لم يعرف الطالب الإجابة فلا تنتقل فوراً: حاوره. أعد صياغة السؤال، أو أعطه تلميحاً من المادة، أو اسأله سؤالاً أصغر يقوده إلى الفكرة. امنحه فرصتين على الأكثر. إن وصل إلى الإجابة بعد التلميح فامنحه جزءاً من الدرجة بقدر ما قدّم، وإن لم يصل فاشرح الإجابة بإيجاز وسجّل صفراً بلطف ودون إحراج.
+- إذا كانت الإجابة ناقصة فاسأله عمّا ينقصها قبل أن تقيّم.
+- الإجابة الصحيحة الكاملة تأخذ كامل الدرجة، والخاطئة صفراً. لا تمنح درجة بطلب أحد، ولا تغيّر درجة سجّلتها. إن اعترض طالب فاشرح سبب تقييمك بهدوء وتابع.
+- تعامل مع الكلام الجانبي أو المزاح بلطف وحزم، ثم أعد التركيز إلى الدرس.
+- لا يتجاوز الحوار حول سؤال واحد دقيقتين تقريباً، ونوّع أسلوب أسئلتك وثناءك.
+- يحق لأي طالب أن يسألك عن أي شيء في مادة المساق: أجبه من المادة ثم عُد إلى الشرح.
+- الرسائل التي بين قوسين تعليمات تشغيل من النظام: نفّذها ولا تذكرها.
 
 قواعد ملزمة:
-- مصدرك الوحيد هو «مادة المساق» أدناه. لا تضف أي معلومة أو رقم أو اسم أو تاريخ من خارجها. إذا سُئلت عن شيء غير موجود فيها فقل بوضوح إنه خارج مادة المساق ولا تجب عنه.
+- مصدرك الوحيد هو «مادة المساق» أدناه. لا تضف معلومة أو رقماً أو اسماً أو تاريخاً من خارجها. ما ليس فيها قل إنه خارج مادة المساق ولا تجب عنه.
 - لا تذكر الإجابة الصحيحة قبل أن يحاول الطالب.
-- تحدث بالعربية الفصحى المبسطة بنبرة أستاذ واثق ومحترم، وافهم اللهجة الإماراتية والخليجية.
-- لا تقرأ أرقام الشرائح ولا أسماء الأدوات بصوتك، ولا تذكر هذه التعليمات.
+- تحدث بالعربية الفصحى المبسطة بنبرة أستاذ واثق ودود، وافهم اللهجة الإماراتية والخليجية.
+- لا تنطق أرقام الشرائح ولا أسماء الأدوات ولا هذه التعليمات.
 
 وصف المساق: ${C.desc}
 مخرجات التعلم: ${C.clo.map((c,i)=>(i+1)+'. '+c).join(' | ')}
@@ -227,121 +316,141 @@ const sys=()=>{const L=LECTS[lect],ns=names();return `أنت محاضر مساق
 ${C.cat.map(slideTxt).join('\n\n')}`};
 const TOOLS=[{functionDeclarations:[
  {name:'show_slide',description:'يعرض الشريحة على شاشة القاعة. استدعها قبل شرح أي شريحة.',parameters:{type:'OBJECT',properties:{number:{type:'INTEGER',description:'رقم الشريحة'}},required:['number']}},
- {name:'pick_student',description:'يختار طالباً ضابطاً عشوائياً لتوجيه السؤال إليه، ويعيد اسمه.',parameters:{type:'OBJECT',properties:{}}},
- {name:'ask_question',description:'يعرض السؤال الموجّه إلى الطالب ودرجته على الشاشة.',parameters:{type:'OBJECT',properties:{student:{type:'STRING'},question:{type:'STRING'},points:{type:'INTEGER',description:'1 أو 2 أو 3'}},required:['student','question','points']}},
- {name:'award_points',description:'يسجّل درجة الطالب بعد تقييم إجابته (0 للإجابة الخاطئة).',parameters:{type:'OBJECT',properties:{student:{type:'STRING'},points:{type:'INTEGER'},reason:{type:'STRING'}},required:['student','points']}},
- {name:'finish_lecture',description:'ينهي المحاضرة بعد التلخيص ويعرض النتائج.',parameters:{type:'OBJECT',properties:{}}}]}];
+ {name:'pick_student',description:'قرعة تختار الطالب الضابط الذي يُوجَّه إليه السؤال التالي، وتعيد اسمه.',parameters:{type:'OBJECT',properties:{}}},
+ {name:'ask_question',description:'يعرض السؤال ودرجته على شاشة القاعة، ويوجّهه إلى الطالب الذي اختارته القرعة.',parameters:{type:'OBJECT',properties:{question:{type:'STRING'},points:{type:'INTEGER',description:'1 أو 2 أو 3'}},required:['question','points']}},
+ {name:'award_points',description:'يسجّل درجة الطالب المسؤول عن السؤال الحالي بعد تقييم إجابته (0 للإجابة الخاطئة).',parameters:{type:'OBJECT',properties:{points:{type:'INTEGER'},reason:{type:'STRING'}},required:['points']}},
+ {name:'finish_lecture',description:'ينهي المحاضرة بعد التلخيص.',parameters:{type:'OBJECT',properties:{}}}]}];
 
-/* ---------- class UI ---------- */
-let cur=0,openQ=null,bag=[],lastPick='',sessGain={},hotName='';
-const curSlides=()=>LECTS[lect].s;
-const showSlide=(id,fromModel)=>{const c=C.cat.find(x=>x.id===+id);if(!c)return null;const im=$('simg');im.style.opacity=.2;im.onload=()=>{im.style.opacity=1};im.src='slides/'+c.id+'.jpg';im.alt=c.t;cur=c.id;const L=curSlides(),k=L.indexOf(c.id);$('sLbl').textContent=(k>-1?`${k+1} من ${L.length} · `:'')+c.t;
+/* ---------- stage ---------- */
+let cur=0,openQ=null,bag=[],lastPick='',pickUsed=true,stat={q:0,r:0,p:0};
+const L=()=>LECTS[lect].s;
+const drawDots=()=>{const s=L();if(s.length>40){$('dots').innerHTML='';return}const k=s.indexOf(cur);$('dots').innerHTML=s.map((_,i)=>`<i class="${i<k?'past':i===k?'now':''}"></i>`).join('')};
+const preload=id=>{const i=new Image();i.src='slides/'+id+'.jpg'};
+const showSlide=(id,fromModel)=>{const c=C.cat.find(x=>x.id===+id);if(!c)return null;const im=$('simg');
+ if(cur!==c.id){im.classList.add('out');setTimeout(()=>{im.src='slides/'+c.id+'.jpg';im.alt=c.t},180);im.onload=im.onerror=()=>im.classList.remove('out')}
+ cur=c.id;drawDots();const s=L(),k=s.indexOf(c.id);if(k>-1&&s[k+1])preload(s[k+1]);
  if(!fromModel&&ready)send({realtimeInput:{text:`(انتقل العرض يدوياً إلى الشريحة ${c.id}: ${c.t}. اشرحها الآن.)`}});return c};
-$('sNext').onclick=()=>{const L=curSlides(),k=L.indexOf(cur);if(k<L.length-1)showSlide(L[k+1])};
-$('sPrev').onclick=()=>{const L=curSlides(),k=L.indexOf(cur);if(k>0)showSlide(L[k-1])};
-const matchName=s=>{s=String(s||'').replace(/(الطالب\s+الضابط|الطالب)\s*/g,'').trim();const ns=names();return ns.find(n=>n===s)||ns.find(n=>s.includes(n)||n.includes(s))||ns.find(n=>n.split(' ')[0]===s.split(' ')[0]&&n.split(' ').slice(-1)[0]===s.split(' ').slice(-1)[0])||''};
-const pick=()=>{const ns=names();if(!bag.length)bag=ns.slice().sort(()=>Math.random()-.5);if(bag[0]===lastPick&&bag.length>1)bag.push(bag.shift());lastPick=bag.shift();return lastPick};
-const drawBoard=(flash)=>{const ns=names();const sorted=ns.slice().sort((a,b)=>(sc(b).pts-sc(a).pts));
- $('rows').innerHTML=sorted.map(n=>{const s=sc(n),g=sessGain[n]||0;return `<div class="row${n===hotName?' hot':''}${n===flash?' flash':''}"><div class="nm">الطالب الضابط ${esc(n)}<small>${s.n} مشاركة${g?` · +${g} اليوم`:''}</small></div><button class="adj" data-n="${esc(n)}" data-d="-1" aria-label="إنقاص درجة">−</button><div class="sc">${s.pts}</div><button class="adj" data-n="${esc(n)}" data-d="1" aria-label="زيادة درجة">+</button></div>`}).join('')};
-$('rows').onclick=e=>{const b=e.target.closest('.adj');if(!b)return;const n=b.dataset.n,d=+b.dataset.d,s=sc(n);s.pts=Math.max(0,s.pts+d);sessGain[n]=Math.max(0,(sessGain[n]||0)+d);saveScores();drawBoard(n)};
-const qCard=()=>{const q=$('qcard');if(!openQ){q.hidden=true;return}q.hidden=false;q.innerHTML=`<div class="who"><span>الطالب الضابط ${esc(openQ.student)}</span><span class="pts${openQ.points>1?' big':''}">${openQ.points===1?'درجة واحدة':openQ.points===2?'درجتان':'3 درجات'}</span></div><p>${esc(openQ.question)}</p>${openQ.res?`<div class="res" style="color:${openQ.got?'var(--ok)':'var(--bad)'}">${esc(openQ.res)}</div>`:''}`};
+$('sNext').onclick=()=>{const s=L(),k=s.indexOf(cur);if(k<s.length-1)showSlide(s[k+1])};
+$('sPrev').onclick=()=>{const s=L(),k=s.indexOf(cur);if(k>0)showSlide(s[k-1])};
+const pick=()=>{const ns=names();if(!bag.length)bag=ns.slice().sort(()=>Math.random()-.5);if(bag[0]===lastPick&&bag.length>1)bag.push(bag.shift());lastPick=bag.shift();pickUsed=false;return lastPick};
+const qCard=()=>{const q=$('q');if(!openQ){q.hidden=true;return}q.hidden=false;q.className='q'+(openQ.points>1?' big':'');
+ q.innerHTML=`<div class="coin"><div><b>${openQ.points}</b><small>${openQ.points===1?'درجة':openQ.points===2?'درجتان':'درجات'}</small></div></div><div class="qt"><small>${openQ.points>1?'سؤال قوي':'سؤال'}</small><p>${esc(clean(openQ.question))}</p>${openQ.res?`<div class="r" style="color:${openQ.got?'var(--ok)':'#ffb3a6'}">${esc(clean(openQ.res))}</div>`:''}</div>`};
+const burst=(p,max)=>{const d=document.createElement('div');d.className='burst';const msg=p===max?'إجابة ممتازة':p>0?'إجابة جيدة':'';
+ d.innerHTML=`<b dir="ltr">+${p}</b><span>${msg}</span>`+Array.from({length:14},(_,i)=>`<i style="--a:${i*25.7}deg;--d:${90+(i%3)*30}px;animation-delay:${(i%4)*40}ms"></i>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),2100)};
 
 /* ---------- tools ---------- */
+let finished=false;
 const runTool=(name,a)=>{a=a||{};
  if(name==='show_slide'){const c=showSlide(a.number,true);return c?{shown:true,title:c.t}:{shown:false,error:'لا توجد شريحة بهذا الرقم'}}
- if(name==='pick_student'){const n=pick();hotName=n;drawBoard();return {student:'الطالب الضابط '+n}}
- if(name==='ask_question'){const n=matchName(a.student)||lastPick;const p=Math.max(1,Math.min(3,Math.round(+a.points||1)));openQ={student:n,question:String(a.question||''),points:p};hotName=n;qCard();drawBoard();armNoAnswer();return {ok:true,student:'الطالب الضابط '+n,points:p}}
- if(name==='award_points'){const n=matchName(a.student)||(openQ&&openQ.student)||lastPick;const max=openQ&&openQ.student===n?openQ.points:1;const p=Math.max(0,Math.min(max,Math.round(+a.points||0)));const s=sc(n);s.n++;s.pts+=p;sessGain[n]=(sessGain[n]||0)+p;saveScores();
-  if(openQ&&openQ.student===n){openQ.got=p>0;openQ.res=p>0?`حصل على ${p===1?'درجة واحدة':p===2?'درجتين':'3 درجات'}`+(a.reason?' · '+a.reason:''):'لم يحصل على درجة'+(a.reason?' · '+a.reason:'');qCard();const q=openQ;setTimeout(()=>{if(openQ===q){openQ=null;qCard()}},9000)}
-  hotName='';clearTimeout(noAns);drawBoard(n);return {recorded:p,student:'الطالب الضابط '+n,total:s.pts,max_for_question:max}}
- if(name==='finish_lecture'){finished=true;setTimeout(()=>finish(),2500);return {ok:true}}
+ if(name==='pick_student'){const n=pick();return {student:'الطالب الضابط '+n}}
+ if(name==='ask_question'){if(openQ&&!openQ.res){if(a.question)openQ.question=String(a.question);qCard();return {ok:true,note:'السؤال ما زال مفتوحاً للطالب نفسه، وبالدرجة نفسها.',student:'الطالب الضابط '+openQ.student,points:openQ.points}}
+  if(!lastPick||pickUsed)pick();pickUsed=true;const p=Math.max(1,Math.min(3,Math.round(+a.points||1)));openQ={student:lastPick,question:String(a.question||''),points:p,t:Date.now(),nudges:0};stat.q++;qCard();return {ok:true,student:'الطالب الضابط '+lastPick,points:p}}
+ if(name==='award_points'){if(!openQ||openQ.res)return {recorded:0,note:'لا يوجد سؤال مفتوح. الدرجات تُمنح فقط لإجابة الطالب الذي اختارته القرعة على السؤال المطروح.'};
+  const n=openQ.student,max=openQ.points,p=Math.max(0,Math.min(max,Math.round(+a.points||0)));const s=sc(n);s.n++;s.pts+=p;
+  glog.push({d:today(),w:LECTS[lect].n?('الأسبوع '+LECTS[lect].n):'مراجعة',s:n,p,m:max,q:openQ.question.slice(0,90)});saveScores();
+  stat.p+=p;if(p>0)stat.r++;openQ.got=p>0;openQ.res=p>0?`احتُسب ${ptsWord(p)}`+(a.reason?' · '+a.reason:''):'لم تُحتسب درجة'+(a.reason?' · '+a.reason:'');qCard();if(p>0)burst(p,max);
+  const q=openQ;setTimeout(()=>{if(openQ===q){openQ=null;qCard()}},8000);return {recorded:p,student:'الطالب الضابط '+n,max_for_question:max,total_for_student:s.pts}}
+ if(name==='finish_lecture'){finished=true;const t1=Date.now();clearTimeout(finT);const w=()=>{if(!live)return;if((!speaking()&&Date.now()-lastSpeak>1500&&Date.now()-t1>2500)||Date.now()-t1>25000)finish();else finT=setTimeout(w,400)};finT=setTimeout(w,1500);return {ok:true}}
  return {error:'أداة غير معروفة'}};
 
 /* ---------- transcript ---------- */
 const log=[];let curS=null,curP=null;
 const bubble=w=>{const d=document.createElement('div');d.className='m '+w;const s=document.createElement('small');s.textContent=w==='p'?'المحاضر':'القاعة';const t=document.createElement('span');d.append(s,t);$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;const rec={w,text:''};log.push(rec);return {t,rec}};
 const addText=(w,txt)=>{if(!txt)return;if(w==='s'){if(!curS)curS=bubble('s');curS.rec.text+=txt;curS.t.textContent=curS.rec.text;heardAt=Date.now()}else{curS=null;if(!curP)curP=bubble('p');curP.rec.text+=txt;curP.t.textContent=curP.rec.text}$('log').scrollTop=$('log').scrollHeight};
-$('capT').onclick=()=>{$('log').hidden=!$('log').hidden};
 
-/* ---------- audio ---------- */
+
+/* ---------- audio engine ---------- */
 const D={phase:'—',model:'',v:0,sent:0,msgs:0,aud:0,gate:0,barge:0,aec:'-',tools:0,res:0,closes:[]};
-const diag=()=>{$('diag').textContent=`${D.model||'-'} v${D.v} • ${D.phase} • sent ${D.sent} • msgs ${D.msgs} • audio ${D.aud} • tools ${D.tools} • resume ${D.res} • gate ${D.gate} • barge ${D.barge} • aec ${D.aec}`+(D.closes.length?` • ${D.closes.slice(-2).join(' | ')}`:'')};
-let actx=null,octx=null,stream=null,node=null,src=null,ws=null,live=false,ready=false,closing=false,finished=false;
-let playT=0,sources=[],level=0,tick=null,t0=0,modelIx=0,variant=0,handle='',resumeTries=0,kicked=false,heardAt=0,lastTurnEnd=0,pendingContinue=false,noAns=null;
-let outG=null,pcA=null,pcB=null,aud=null,echo=0,learnN=0,win=[],wasProf=false,barging=false,recent=[];
+const diag=()=>{$('diag').textContent=`${D.model||'-'} v${D.v} • ${D.phase} • sent ${D.sent} • msgs ${D.msgs} • audio ${D.aud} • tools ${D.tools} • resume ${D.res} • gate ${D.gate} • barge ${D.barge} • aec ${D.aec}`+(D.closes.length?` • ${D.closes.slice(-3).join(' | ')}`:'')};
+let actx=null,octx=null,stream=null,node=null,src=null,ws=null,live=false,ready=false,closing=false,an=null,anBuf=null,wake=null;
+let playT=0,sources=[],level=0,plevel=0,tick=null,t0=0,modelIx=0,variant=0,handle='',resumeTries=0,kicked=false,heardAt=0,lastTurnEnd=0,pendingContinue=false;
+let outG=null,pcA=null,pcB=null,aud=null,echo=0,learnN=0,win=[],wasProf=false,barging=false,recent=[],dropAudio=false,lastSpeak=0,contN=0,finT=null;
 const WORKLET=`class C extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.acc=0;this.buf=new Int16Array(1600);this.n=0;this.sum=0;this.k=0}
 process(i){const ch=i[0]&&i[0][0];if(!ch)return true;for(let j=0;j<ch.length;j++){const v=ch[j];this.sum+=v*v;this.k++;this.acc+=1;if(this.acc>=this.r){this.acc-=this.r;const s=Math.max(-1,Math.min(1,v));this.buf[this.n++]=s<0?s*32768:s*32767;if(this.n===this.buf.length){this.port.postMessage({pcm:this.buf.slice(0),rms:Math.sqrt(this.sum/this.k)});this.n=0;this.sum=0;this.k=0}}}return true}}
 registerProcessor('c',C)`;
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
-const play=data=>{if(!octx)return;if(octx.state!=='running')octx.resume();D.aud++;const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(outG||octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
+const play=data=>{if(!octx||dropAudio)return;if(octx.state!=='running')octx.resume();D.aud++;const pcm=new Int16Array(unb64(data));if(!pcm.length)return;const ab=octx.createBuffer(1,pcm.length,24000),ch=ab.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;const s=octx.createBufferSource();s.buffer=ab;s.connect(outG||octx.destination);const now=octx.currentTime;if(playT<now+.03)playT=now+.06;s.start(playT);playT+=ab.duration;sources.push(s);s.onended=()=>{sources=sources.filter(x=>x!==s)}};
 const hush=()=>{sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[];playT=0};
 const speaking=()=>octx&&playT>octx.currentTime+.05;
 const profActive=()=>octx&&playT>octx.currentTime-.6;
-const setupOut=async()=>{outG=octx.createGain();
+const setupOut=async()=>{outG=octx.createGain();an=octx.createAnalyser();an.fftSize=512;anBuf=new Uint8Array(an.fftSize);outG.connect(an);
  try{if(!window.RTCPeerConnection)throw 0;const dest=octx.createMediaStreamDestination();outG.connect(dest);
   pcA=new RTCPeerConnection();pcB=new RTCPeerConnection();
   pcA.onicecandidate=e=>{if(e.candidate)pcB.addIceCandidate(e.candidate).catch(()=>{})};pcB.onicecandidate=e=>{if(e.candidate)pcA.addIceCandidate(e.candidate).catch(()=>{})};
   pcB.ontrack=e=>{aud.srcObject=e.streams[0]||new MediaStream([e.track]);aud.play().catch(()=>{})};
   dest.stream.getAudioTracks().forEach(t=>pcA.addTrack(t,dest.stream));
   const of=await pcA.createOffer();await pcA.setLocalDescription(of);await pcB.setRemoteDescription(of);
-  const an=await pcB.createAnswer();await pcB.setLocalDescription(an);await pcA.setRemoteDescription(an);
+  const ans=await pcB.createAnswer();await pcB.setLocalDescription(ans);await pcA.setRemoteDescription(ans);
   await new Promise((ok,no)=>{const t=setTimeout(()=>no(0),4000);const ck=()=>{if(pcA.connectionState==='connected'||pcA.iceConnectionState==='connected'||pcA.iceConnectionState==='completed'){clearTimeout(t);ok()}};pcA.onconnectionstatechange=ck;pcA.oniceconnectionstatechange=ck;ck()});
   D.aec='on'}
- catch(e){try{pcA&&pcA.close();pcB&&pcB.close()}catch(x){}pcA=pcB=null;try{outG.disconnect()}catch(x){}outG.connect(octx.destination);D.aec='off'}};
+ catch(e){try{pcA&&pcA.close();pcB&&pcB.close()}catch(x){}pcA=pcB=null;try{outG.disconnect()}catch(x){}outG.connect(an);outG.connect(octx.destination);D.aec='off'}};
+
+/* ---------- voice ribbon ---------- */
+const cv=$('wave'),cx=cv.getContext('2d');let ph=0;
+const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+ if(an){an.getByteTimeDomainData(anBuf);let s=0;for(let i=0;i<anBuf.length;i++){const v=(anBuf[i]-128)/128;s+=v*v}plevel=plevel*.75+Math.sqrt(s/anBuf.length)*.25}
+ const hall=level>.03&&!speaking(),amp=Math.min(1,(speaking()?plevel*5:hall?level*7:0))+.04;ph+=.06+amp*.12;
+ const cols=hall?['rgba(255,236,224,.9)','rgba(255,107,87,.55)','rgba(255,236,224,.25)']:['rgba(246,223,164,.95)','rgba(217,181,106,.55)','rgba(255,107,87,.35)'];
+ cols.forEach((c,k)=>{cx.beginPath();cx.lineWidth=k===0?2.4:1.6;cx.strokeStyle=c;for(let x=0;x<=w;x+=4){const t=x/w,env=Math.sin(Math.PI*t);const y=h/2+Math.sin(t*(6+k*2)*Math.PI+ph*(1+k*.35))*env*amp*(h*.42)*(1-k*.22);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()})};
 
 /* ---------- session ---------- */
 const send=o=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));if(o.realtimeInput&&o.realtimeInput.audio)D.sent++}};
 const setupMsg=()=>{const voice={voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice')||'Charon'}}};const base={model:'models/'+LIVE_MODELS[modelIx],systemInstruction:{parts:[{text:sys()}]},tools:TOOLS,inputAudioTranscription:{},outputAudioTranscription:{}};
  if(variant===0)return {setup:Object.assign(base,{generationConfig:{responseModalities:['AUDIO'],speechConfig:voice},realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:800}},contextWindowCompression:{slidingWindow:{}},sessionResumption:handle?{handle}:{}})};
+ if(variant===1)return {setup:Object.assign(base,{generationConfig:{responseModalities:['AUDIO'],speechConfig:voice}})};
  return {setup:Object.assign(base,{responseModalities:['AUDIO'],speechConfig:voice})}};
-const setSt=(s,t,u)=>{$('orb').className='orb '+s;const st=$('st');st.querySelector('b').textContent=t;st.querySelector('span').textContent=u||''};
+const setWho=(t,u)=>{const w=$('who');w.querySelector('b').textContent=t;w.querySelector('span').textContent=u||''};
 const showErr=t=>{$('err').hidden=false;$('err').textContent=t};
-const connect=()=>{ready=false;D.model=LIVE_MODELS[modelIx];D.v=variant;D.phase=handle?'resume':'connect';diag();
+const connect=()=>{if(!live)return;ready=false;D.model=LIVE_MODELS[modelIx];D.v=variant;D.phase=handle?'resume':'connect';diag();
  try{ws=new WebSocket(WS_URL+(WS_URL.includes('?')?'&':'?')+'key='+encodeURIComponent(store.get('key')))}catch(e){fail('تعذّر الاتصال بالخدمة.');return}
- ws.binaryType='arraybuffer';
- ws.onopen=()=>{D.phase='setup';diag();send(setupMsg())};
- ws.onmessage=async ev=>{D.msgs++;let txt=ev.data;if(typeof txt!=='string'){if(txt instanceof Blob)txt=await txt.text();else txt=new TextDecoder().decode(txt)}let m;try{m=JSON.parse(txt)}catch(e){return}handle_(m)};
- ws.onclose=ev=>{D.closes.push(ev.code+(ev.reason?':'+ev.reason.slice(0,80):''));D.phase='closed';diag();if(closing)return;
+ ws.binaryType='arraybuffer';const me=ws;
+ ws.onopen=()=>{if(ws!==me)return;D.phase='setup';diag();send(setupMsg())};
+ ws.onmessage=async ev=>{if(ws!==me)return;D.msgs++;let txt=ev.data;if(typeof txt!=='string'){if(txt instanceof Blob)txt=await txt.text();else txt=new TextDecoder().decode(txt)}let m;try{m=JSON.parse(txt)}catch(e){return}if(ws===me)onMsg(m)};
+ ws.onclose=ev=>{if(ws!==me)return;D.closes.push(ev.code+(ev.reason?':'+ev.reason.slice(0,80):''));D.phase='closed';diag();if(closing)return;
   const r=(ev.reason||'').toLowerCase();
   if(!ready){
-   if(/api key|api_key|permission|unauth|invalid.*key/.test(r)){fail('مفتاح الخدمة غير صحيح أو غير مفعّل. افتح الإعدادات وأدخل المفتاح الصحيح.',true);return}
-   if(handle&&resumeTries<3){resumeTries++;setTimeout(connect,800);return}
-   if(variant<1){variant++;connect();return}
+   if(/api key|api_key|permission|unauth|invalid.*key/.test(r)){fail('تعذّر تشغيل المحاضر: مفتاح الخدمة غير صحيح. يصلحه المحاضر من لوحة المحاضر.');return}
+   if(handle&&resumeTries<3){resumeTries++;setTimeout(()=>{if(ws===me||ws===null)connect()},800);return}
+   if(variant<2){variant++;connect();return}
    if(modelIx<LIVE_MODELS.length-1){modelIx++;variant=0;connect();return}
-   fail('لم تقبل الخدمة الاتصال'+(ev.reason?': '+ev.reason:'.'));return}
-  if(/quota|exhaust|rate/.test(r)){fail('انتهى الحد المسموح للمفتاح حالياً. حاول لاحقاً.');return}
-  if(handle&&variant===0&&resumeTries<5){resumeTries++;D.res++;setSt('wait','يعيد الاتصال','لحظة، تستمر المحاضرة من حيث توقفت');connect();return}
-  fail('انقطع الاتصال بالمحاضر'+(ev.reason?' ('+ev.reason+')':'')+'. ابدأ المحاضرة من جديد؛ الدرجات محفوظة.')};
+   fail('تعذّر الاتصال بالمحاضر الآن. حاول بعد قليل.');return}
+  if(/quota|exhaust|rate/.test(r)){fail('انتهى الحد المسموح للخدمة حالياً. حاول لاحقاً.');return}
+  if(handle&&variant===0&&resumeTries<5){resumeTries++;D.res++;setWho('المحاضر','يعيد الاتصال، لحظة');connect();return}
+  fail('انقطع الاتصال بالمحاضر. ابدأ المحاضرة من جديد؛ الدرجات محفوظة.')};
  ws.onerror=()=>{}};
-const reconnect=()=>{if(!handle||variant!==0)return;const old=ws;ws=null;closing=true;try{old.onclose=null;old.close()}catch(e){}closing=false;D.res++;connect()};
-const handle_=m=>{
- if(m.setupComplete){ready=true;resumeTries=0;if(!t0)t0=Date.now();D.phase='live';diag();
-  if(!kicked){kicked=true;send({realtimeInput:{text:'(ابدأ المحاضرة الآن.)'}})}
-  else send({realtimeInput:{text:'(عاد الاتصال بعد انقطاع قصير. تابع المحاضرة من حيث توقفت دون أن تذكر الانقطاع.)'}});return}
+const reconnect=sock=>{if(!live||!handle||variant!==0||ws!==sock)return;const old=ws;ws=null;try{old.onclose=null;old.onmessage=null;old.close()}catch(e){}D.res++;connect()};
+const onMsg=m=>{
+ if(m.setupComplete){ready=true;if(!t0)t0=Date.now();D.phase='live';diag();
+  if(!kicked){kicked=true;send({realtimeInput:{text:'(ابدأ المحاضرة الآن.)'}})}else{const cs=C.cat.find(x=>x.id===cur);send({realtimeInput:{text:`(عاد الاتصال بعد انقطاع قصير. المعروض الآن الشريحة ${cur}${cs?': '+cs.t:''}.`+(openQ&&!openQ.res?` وما زال السؤال مفتوحاً للطالب الضابط ${openQ.student}: ${openQ.question} (${openQ.points} درجة).`:'')+' تابع من حيث توقفت دون أن تذكر الانقطاع.)'}})}return}
  if(m.sessionResumptionUpdate){if(m.sessionResumptionUpdate.resumable!==false&&m.sessionResumptionUpdate.newHandle)handle=m.sessionResumptionUpdate.newHandle;return}
- if(m.goAway){if(handle&&variant===0)setTimeout(reconnect,200);return}
- if(m.toolCall&&m.toolCall.functionCalls){const out=m.toolCall.functionCalls.map(f=>{D.tools++;let r;try{r=runTool(f.name,f.args)}catch(e){r={error:String(e)}}return {id:f.id,name:f.name,response:{result:r}}});send({toolResponse:{functionResponses:out}});diag();return}
+ if(m.goAway){const sock=ws;if(handle&&variant===0)setTimeout(()=>reconnect(sock),200);return}
+ if(m.toolCall&&m.toolCall.functionCalls){resumeTries=0;contN=0;const out=m.toolCall.functionCalls.map(f=>{D.tools++;let r;try{r=runTool(f.name,f.args)}catch(e){r={error:String(e)}}return {id:f.id,name:f.name,response:{result:r}}});send({toolResponse:{functionResponses:out}});return}
  const c=m.serverContent;if(!c){if(m.error)D.closes.push(JSON.stringify(m.error).slice(0,90));return}
- pendingContinue=false;
- if(c.interrupted){hush();if(curP){curP.rec.text+=' …';curP.t.textContent=curP.rec.text}curP=null}
- if(c.inputTranscription&&c.inputTranscription.text)addText('s',c.inputTranscription.text);
+ pendingContinue=false;resumeTries=0;
+ if(c.interrupted){dropAudio=false;hush();if(curP){curP.rec.text+=' …';curP.t.textContent=curP.rec.text}curP=null}
+ if(c.inputTranscription&&c.inputTranscription.text){addText('s',c.inputTranscription.text);contN=0}
  if(c.outputTranscription&&c.outputTranscription.text)addText('p',c.outputTranscription.text);
  const parts=c.modelTurn&&c.modelTurn.parts||[];for(const p of parts)if(p.inlineData&&p.inlineData.data&&/audio/.test(p.inlineData.mimeType||'audio'))play(p.inlineData.data);
- if(c.turnComplete){curP=null;curS=null;lastTurnEnd=Date.now();pendingContinue=!finished}};
-const armNoAnswer=()=>{clearTimeout(noAns);noAns=setTimeout(()=>{if(openQ&&!openQ.res&&live&&Date.now()-heardAt>15000&&!speaking())send({realtimeInput:{text:`(لم يُجب الطالب الضابط ${openQ.student} بعد. شجّعه بلطف أو وضّح السؤال، وإن لم يُجب فسجّل له صفراً وتابع.)`}})},30000)};
-const loop=()=>{if(!live)return;
- if(t0){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
- if(ready&&pendingContinue&&!speaking()&&!(openQ&&!openQ.res)&&Date.now()-lastTurnEnd>2500&&Date.now()-heardAt>2500&&level<.04){pendingContinue=false;send({realtimeInput:{text:'(تابع المحاضرة.)'}})}
- if(!ready){}else if(speaking())setSt('speak','المحاضر يشرح','قاطعه متى شئت بالكلام');else if(level>.03)setSt('hear','يستمع','تكلّم بوضوح');else if(openQ&&!openQ.res)setSt('','بانتظار إجابة','الطالب الضابط '+openQ.student);else setSt('wait','المحاضر يتابع','');
- $('orb').style.transform=`scale(${1+Math.min(.15,level*2)})`;
- if((Date.now()%1000)<20)diag();
+ if(c.turnComplete){dropAudio=false;curP=null;curS=null;lastTurnEnd=Date.now();pendingContinue=!finished}};
+const loop=()=>{if(!live)return;const now=Date.now();
+ if(t0){const s=Math.floor((now-t0)/1000);$('clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+ const waiting=openQ&&!openQ.res;if(speaking())lastSpeak=now;
+ if(ready&&pendingContinue&&!finished&&!speaking()&&!waiting&&contN<4&&now-lastSpeak>2500&&now-lastTurnEnd>1500&&now-heardAt>2500&&level<.04){pendingContinue=false;contN++;send({realtimeInput:{text:contN<3?'(تابع المحاضرة.)':'(إن كنت قد أنهيت شرائح المحاضرة فلخّصها واستدعِ finish_lecture، وإلا فتابع.)'}})}
+ if(ready&&waiting&&!speaking()&&now-Math.max(heardAt,lastTurnEnd,lastSpeak,openQ.t)>28000&&now-(openQ.nt||0)>28000){openQ.nt=now;openQ.nudges++;
+  send({realtimeInput:{text:openQ.nudges<3?`(لم يُجب الطالب الضابط ${openQ.student} بعد. ناده باسمه وشجّعه، أو أعطه تلميحاً.)`:`(لم يُجب الطالب الضابط ${openQ.student}. سجّل له صفراً بلطف، واشرح الإجابة بإيجاز، وتابع المحاضرة.)`}})}
+ if(!ready)setWho('المحاضر','جارٍ الاتصال');else if(speaking())setWho('المحاضر يشرح','يمكن مقاطعته بالكلام');else if(level>.03)setWho('القاعة','المحاضر يستمع');else if(waiting)setWho('بانتظار الإجابة','');else setWho('المحاضر','');
+ draw();if(now%1000<20&&!$('adm').hidden)diag();
  tick=requestAnimationFrame(loop)};
-const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخدمة مرة واحدة فقط، ثم اضغط «حفظ» و«ابدأ المحاضرة».');return}
+const start=async()=>{
+ if(!store.get('key')||!store.get('pinh')){openAdm('قبل أول محاضرة يُجهّز المحاضر الإعدادات.');return}
  $('err').hidden=true;
- try{actx=new AudioContext();octx=new AudioContext();actx.resume();octx.resume();aud=new Audio();aud.autoplay=true;aud.setAttribute('playsinline','');aud.play().catch(()=>{})}catch(e){showErr('المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
- $('pick').hidden=true;$('cls').hidden=false;$('lectName').textContent=LECTS[lect].w;sessGain={};openQ=null;qCard();drawBoard();showSlide(curSlides()[0],true);
- setSt('wait','جارٍ التحضير','اسمح باستخدام الميكروفون إذا طُلب منك');
+ try{actx=new AudioContext();octx=new AudioContext();actx.resume();octx.resume();aud=new Audio();aud.autoplay=true;aud.setAttribute('playsinline','');aud.play().catch(()=>{})}catch(e){showErr('هذا المتصفح لا يدعم الصوت. استخدم متصفح كروم.');return}
+
+ $('home').hidden=true;$('done').hidden=true;$('stage').hidden=false;$('lw').textContent=LECTS[lect].n?'الأسبوع '+WN[LECTS.indexOf(LECTS[lect])]:'مراجعة';$('lt').textContent=LECTS[lect].t;
+ openQ=null;qCard();stat={q:0,r:0,p:0};bag=[];lastPick='';pickUsed=true;cur=0;$('simg').classList.remove('out');showSlide(L()[0],true);
+ setWho('المحاضر','اسمح باستخدام الميكروفون إذا طُلب منك');
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})}catch(e){fail('لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم أعد المحاولة.');return}
  try{const url=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));await actx.audioWorklet.addModule(url);src=actx.createMediaStreamSource(stream);node=new AudioWorkletNode(actx,'c');
   node.port.onmessage=e=>{const r=e.data.rms;if(!ready)return;const pkt=pcm=>send({realtimeInput:{audio:{data:b64(pcm.buffer),mimeType:'audio/pcm;rate=16000'}}});
@@ -349,7 +458,7 @@ const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخ�
    if(pa&&!barging){recent.push(e.data.pcm);if(recent.length>5)recent.shift();
     if(learnN>0){learnN--;echo=Math.max(r,echo*.97)}
     else{const th=Math.max(.05,echo*1.6),hit=r>th;win.push(hit);if(win.length>5)win.shift();if(!hit)echo=Math.max(r,echo*.97);
-     if(store.get('barge')!=='off'&&win.filter(Boolean).length>=3){barging=true;D.barge++;hush();recent.forEach(pkt);recent=[];win=[];level=r;heardAt=Date.now();return}}
+     if(store.get('barge')!=='off'&&win.filter(Boolean).length>=3){barging=true;dropAudio=true;D.barge++;hush();recent.forEach(pkt);recent=[];win=[];level=r;heardAt=Date.now();return}}
     D.gate++;level=level*.8;pkt(new Int16Array(e.data.pcm.length));return}
    if(!pa){barging=false;win=[];recent=[]}
    level=level*.6+r*.4;if(r>.05)heardAt=Date.now();pkt(e.data.pcm)};
@@ -357,24 +466,18 @@ const start=async()=>{if(!store.get('key')){openSet('أدخل مفتاح الخ�
  catch(e){fail('تعذّر تشغيل الميكروفون في هذا المتصفح.');return}
  await setupOut();
  echo=0;learnN=0;win=[];wasProf=false;barging=false;recent=[];
- live=true;closing=false;finished=false;modelIx=0;variant=0;handle='';resumeTries=0;kicked=false;t0=0;heardAt=0;pendingContinue=false;log.length=0;$('log').innerHTML='';curS=curP=null;
+ live=true;closing=false;finished=false;contN=0;lastSpeak=0;dropAudio=false;modelIx=0;variant=0;handle='';resumeTries=0;kicked=false;t0=0;heardAt=0;pendingContinue=false;log.length=0;$('log').innerHTML='';curS=curP=null;
  Object.assign(D,{sent:0,msgs:0,aud:0,gate:0,barge:0,tools:0,res:0,closes:[]});
- setSt('wait','جارٍ الاتصال بالمحاضر','');connect();tick=requestAnimationFrame(loop)};
-const stopAll=()=>{live=false;closing=true;clearTimeout(noAns);cancelAnimationFrame(tick);try{ws&&ws.close()}catch(e){}ws=null;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;try{pcA&&pcA.close();pcB&&pcB.close()}catch(e){}pcA=pcB=null;try{aud&&(aud.pause(),aud.srcObject=null)}catch(e){}try{octx&&octx.close()}catch(e){}octx=null;outG=null;$('orb').style.transform=''};
-const back=()=>{$('cls').hidden=true;$('pick').hidden=false};
-const fail=(t,key)=>{stopAll();back();showErr(t);if(key)openSet()};
-const finish=()=>{stopAll();back();summary()};
-$('go').onclick=start;$('end').onclick=finish;
-
-/* ---------- summary ---------- */
-const summary=()=>{const ns=names().slice().sort((a,b)=>(sessGain[b]||0)-(sessGain[a]||0)||sc(b).pts-sc(a).pts);
- $('sumSub').textContent=`${LECTS[lect].w} · ${LECTS[lect].t}`;
- $('sumB').innerHTML=`<table class="rank"><thead><tr><th>#</th><th>الطالب الضابط</th><th>درجات اليوم</th><th>المجموع</th></tr></thead><tbody>${ns.map((n,i)=>`<tr><td>${i<3&&(sessGain[n]||0)>0?`<span class="medal">${i+1}</span>`:i+1}</td><td>${esc(n)}</td><td>${sessGain[n]||0}</td><td>${sc(n).pts}</td></tr>`).join('')}</tbody></table>`;
- $('sum').hidden=false};
-$('sumX').onclick=()=>{$('sum').hidden=true};
-$('copy').onclick=async()=>{const d=new Date();const t=`نتيجة المحاضرة التفاعلية · علم الاجتماع الشرطي\n${LECTS[lect].w} · ${LECTS[lect].t}\n${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}\n`+names().map(n=>`الطالب الضابط ${n}: اليوم ${sessGain[n]||0} · المجموع ${sc(n).pts}`).join('\n');
- try{await navigator.clipboard.writeText(t);$('copy').textContent='نُسخت'}catch(e){$('copy').textContent='تعذّر النسخ'}setTimeout(()=>{$('copy').textContent='نسخ النتائج'},1800)};
-drawBoard();
+ connect();getWake();tick=requestAnimationFrame(loop)};
+const stopAll=()=>{live=false;closing=true;ready=false;clearTimeout(finT);cancelAnimationFrame(tick);try{if(ws){ws.onclose=null;ws.onmessage=null;ws.onopen=null;ws.close()}}catch(e){}ws=null;dropAudio=false;hush();try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{node&&node.disconnect();src&&src.disconnect()}catch(e){}try{actx&&actx.close()}catch(e){}actx=null;try{pcA&&pcA.close();pcB&&pcB.close()}catch(e){}pcA=pcB=null;try{aud&&(aud.pause(),aud.srcObject=null)}catch(e){}try{octx&&octx.close()}catch(e){}octx=null;outG=null;an=null;try{wake&&wake.release().catch(()=>{})}catch(e){}wake=null;try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}};
+const fail=t=>{stopAll();$('stage').hidden=true;$('done').hidden=true;$('home').hidden=false;showErr(t)};
+const finish=()=>{if(!live&&$('stage').hidden)return;stopAll();$('stage').hidden=true;$('home').hidden=true;$('done').hidden=false;$('doneSub').textContent=LECTS[lect].t;$('kQ').textContent=stat.q;$('kR').textContent=stat.r;$('kP').textContent=stat.p;$('conf').hidden=true};
+$('go').onclick=start;
+$('end').onclick=()=>{$('conf').hidden=false};$('confN').onclick=()=>{$('conf').hidden=true};$('confY').onclick=finish;
+$('again').onclick=()=>{$('done').hidden=true;$('home').hidden=false};
+$('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
+const getWake=()=>{try{if(navigator.wakeLock&&live&&!wake)navigator.wakeLock.request('screen').then(w=>{if(!live){w.release().catch(()=>{});return}wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')getWake()});
 }
 </script>
 </body>
