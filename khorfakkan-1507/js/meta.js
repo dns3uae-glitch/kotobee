@@ -3,12 +3,12 @@
 'use strict';
 const K=window.K,$=i=>document.getElementById(i),NL=8;
 const SET=['q','snd','sens','hard','inv','vib','film','slot','gd'];
-const base=()=>({v:3,best:Array(NL).fill(0),star:Array(NL).fill(0),pts:Array(NL).fill(0),tm:Array(NL).fill(0),open:1,seen:0,wind:0,morale:0,prep:0,books:0,sw:0,xp:0,up:{hp:0,sp:0,sh:0,mv:0,sl:0},bd:{},mid:null,mids:{},fails:Array(NL).fill(0),end:0,endP:0,day:{},st:{k:0,sv:0,sk:0,pr:0,rp:0,t:0},at:0});
+const base=()=>({v:3,best:Array(NL).fill(0),star:Array(NL).fill(0),pts:Array(NL).fill(0),tm:Array(NL).fill(0),open:1,seen:0,wind:0,morale:0,prep:0,books:0,sw:0,raid:0,xp:0,up:{hp:0,sp:0,sh:0,mv:0,sl:0},bd:{},mid:null,mids:{},fails:Array(NL).fill(0),end:0,endP:0,day:{},st:{k:0,sv:0,sk:0,pr:0,rp:0,t:0},at:0});
 const S=K.S={q:'low',snd:true,sens:1,hard:false,inv:false,vib:true,film:true,slot:0,gd:true};const M=K.M={S,NL};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const okN=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 // قراءة آمنة: أي قيمة ناقصة أو تالفة تعود إلى الأصل
-const okM=v=>v&&typeof v==='object'&&Number.isInteger(v.ch)&&v.ch>=0&&v.ch<NL&&Number.isInteger(v.ph)&&v.ph>=0&&v.ph<=[12,3,2,2,1,2,1,7][v.ch]&&okN(v.sc,-1)>=0&&okN(v.t,-1)>=0;
+const okM=v=>v&&typeof v==='object'&&Number.isInteger(v.ch)&&v.ch>=0&&v.ch<NL&&Number.isInteger(v.ph)&&v.ph>=0&&v.ph<=[12,5,4,2,1,2,1,7][v.ch]&&okN(v.sc,-1)>=0&&okN(v.t,-1)>=0;
 const clean=d=>{const b=base();if(!d||typeof d!=='object')return b;for(const k in b){const v=d[k];if(v===undefined||v===null)continue;if(Array.isArray(b[k])){if(Array.isArray(v))b[k]=b[k].map((z,i)=>Math.max(0,okN(v[i],0)))}else if(typeof b[k]==='number')b[k]=Math.max(0,okN(v,b[k]));else if(k==='mid'){if(okM(v))b.mid=v}else if(k==='mids'){for(const q in v)if(okM(v[q])&&v[q].ch===+q)b.mids[q]=v[q]}else if(typeof v==='object'){for(const q in v)if(typeof v[q]==='number'||typeof v[q]==='string'||v[q]===true)b[k][q]=v[q]}}b.open=Math.min(NL,Math.max(1,b.open));for(const k in b.up)b.up[k]=Math.min(3,okN(b.up[k],0)|0);if(b.mid&&!b.mids[b.mid.ch])b.mids[b.mid.ch]=b.mid;return b};
 M.load=low=>{S.q=low?'low':'high';const o=rd('kfk1507')||{};for(const k of SET)if(o[k]!==undefined&&typeof o[k]===typeof S[k])S[k]=o[k];S.slot=Math.min(2,Math.max(0,S.slot|0));let d=rd('kfk1507s'+S.slot);
  // ترقية سجل النسخة السابقة: أضيفت مرحلة بعد الثانية ومرحلة أخيرة
