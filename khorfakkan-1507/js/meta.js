@@ -3,7 +3,7 @@
 'use strict';
 const K=window.K,$=i=>document.getElementById(i),NL=8;
 const SET=['q','snd','sens','hard','inv','vib','film','slot','gd'];
-const base=()=>({v:3,best:Array(NL).fill(0),star:Array(NL).fill(0),pts:Array(NL).fill(0),tm:Array(NL).fill(0),open:1,seen:0,wind:0,morale:0,prep:0,books:0,xp:0,up:{hp:0,sp:0,sh:0,mv:0,sl:0},bd:{},mid:null,mids:{},fails:Array(NL).fill(0),end:0,endP:0,day:{},st:{k:0,sv:0,sk:0,pr:0,rp:0,t:0},at:0});
+const base=()=>({v:3,best:Array(NL).fill(0),star:Array(NL).fill(0),pts:Array(NL).fill(0),tm:Array(NL).fill(0),open:1,seen:0,wind:0,morale:0,prep:0,books:0,sw:0,xp:0,up:{hp:0,sp:0,sh:0,mv:0,sl:0},bd:{},mid:null,mids:{},fails:Array(NL).fill(0),end:0,endP:0,day:{},st:{k:0,sv:0,sk:0,pr:0,rp:0,t:0},at:0});
 const S=K.S={q:'low',snd:true,sens:1,hard:false,inv:false,vib:true,film:true,slot:0,gd:true};const M=K.M={S,NL};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const okN=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
