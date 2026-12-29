@@ -1,0 +1,7 @@
+three.js r160 - MIT License - Copyright 2010-2023 three.js authors
+Reem Kufi, IBM Plex Sans Arabic - SIL Open Font License 1.1
+Terrain and map.jpg derived from OpenTopoMap (CC-BY-SA 3.0), map data (c) OpenStreetMap contributors, SRTM.
+map.jpg is a modified version (modern port and roads removed) and is shared under CC-BY-SA 3.0.
+Human figures: base mesh, skeleton and body targets from MakeHuman (CC0). Clothing, armour, faces and animation made for this game.
+Guitar, cello and trumpet notes: tonejs-instruments sample packages by N. P. Brosowsky (CC-BY 3.0), trimmed and re-encoded.
+All other models, textures, music arrangements and sound effects were made for this game.
